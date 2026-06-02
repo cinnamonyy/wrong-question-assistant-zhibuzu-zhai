@@ -1,0 +1,4055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知不足斋 · 攻玉录</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --amber-50: #FAEEDA;
+      --amber-100: #FAC775;
+      --amber-200: #EF9F27;
+      --amber-400: #BA7517;
+      --amber-600: #854F0B;
+      --amber-800: #633806;
+      --teal-50: #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-200: #5DCAA5;
+      --teal-400: #1D9E75;
+      --teal-600: #0F6E56;
+      --teal-800: #085041;
+      --coral-50: #FAECE7;
+      --coral-100: #F5C4B3;
+      --coral-400: #D85A30;
+      --coral-600: #993C1D;
+      --purple-50: #EEEDFE;
+      --purple-100: #CECBF6;
+      --purple-400: #7F77DD;
+      --purple-800: #3C3489;
+      --blue-50: #E6F1FB;
+      --blue-100: #B5D4F4;
+      --blue-400: #378ADD;
+      --blue-800: #0C447C;
+      --green-50: #EAF3DE;
+      --green-400: #639922;
+      --green-600: #3B6D11;
+      --red-50: #FCEBEB;
+      --red-100: #F7C1C1;
+      --red-200: #F09595;
+      --red-400: #E24B4A;
+      --red-600: #A32D2D;
+      --gray-50: #F1EFE8;
+      --gray-400: #888780;
+      --gray-600: #5F5E5A;
+      --bg: #FAFAF8;
+      --bg2: #F4F3EF;
+      --bg3: #ECEAE4;
+      --text: #1A1A18;
+      --text2: #5A5A56;
+      --text3: #9A9A94;
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 0, 0, 0.14);
+      --radius: 10px;
+      --radius-sm: 7px;
+      --accent: #BA7517;
+      --accent-light: #FAEEDA;
+      --accent-text: #633806;
+    }
+
+    body {
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg3);
+      color: var(--text);
+    }
+
+    /* VIEW BAR */
+    #view-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: #1A1A18;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+
+    #view-bar .vb-logo {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    #view-bar .vb-logo span {
+      color: var(--amber-100);
+      margin-left: 6px;
+      font-weight: 400;
+      font-size: 11px;
+    }
+
+    .vb-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .vb-btn {
+      padding: 4px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      color: rgba(255, 255, 255, .5);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .15s;
+    }
+
+    .vb-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .vb-btn i {
+      font-size: 14px;
+    }
+
+    #view-bar .vb-hint {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .35);
+    }
+
+    /* DESKTOP */
+    #app-desktop {
+      display: flex;
+      height: calc(100vh - 44px);
+      margin-top: 44px;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 220px;
+      min-width: 220px;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .d-main {
+      flex: 1;
+      overflow-y: auto;
+      height: 100%;
+    }
+
+    .page {
+      display: none;
+      padding: 28px 32px;
+      max-width: 860px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* MOBILE WRAPPER */
+    #app-mobile-wrap {
+      display: none;
+      margin-top: 44px;
+      height: calc(100vh - 44px);
+      align-items: center;
+      justify-content: center;
+      background: var(--bg3);
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 820px;
+      background: #fff;
+      border-radius: 44px;
+      border: 8px solid #1A1A18;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 34px;
+      background: #1A1A18;
+      border-radius: 0 0 20px 20px;
+      z-index: 10;
+    }
+
+    .phone-inner {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      margin-top: 34px;
+    }
+
+    .m-app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--bg);
+    }
+
+    .m-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .m-header-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .m-header-back {
+      font-size: 22px;
+      color: var(--text2);
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .m-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 80px;
+    }
+
+    .m-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-bottom: 4px;
+    }
+
+    .m-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: all .15s;
+      color: var(--text3);
+      font-size: 10px;
+      min-width: 52px;
+    }
+
+    .m-nav-item i {
+      font-size: 22px;
+    }
+
+    .m-nav-item.active {
+      color: var(--accent);
+    }
+
+    /* SHARED */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title i {
+      font-size: 16px;
+      color: var(--text3);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=password],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      font-family: inherit;
+      transition: border .15s;
+    }
+
+    input[type=text]:focus,
+    input[type=number]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(186, 117, 23, .08);
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A9A94' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.6;
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    /* TAGS */
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .15s;
+      border: 1px solid var(--border2);
+      color: var(--text2);
+      background: #fff;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag:hover {
+      border-color: var(--amber-200);
+      color: var(--amber-800);
+      background: var(--amber-50);
+    }
+
+    .tag.selected {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border-color: var(--amber-200);
+      font-weight: 500;
+    }
+
+    .tag.display-only {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-sm {
+      padding: 6px 13px;
+      font-size: 12px;
+    }
+
+    .btn-xs {
+      padding: 4px 9px;
+      font-size: 11px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-600);
+    }
+
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border2);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg2);
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: var(--red-400);
+      border: 1px solid var(--red-200);
+    }
+
+    .btn-danger:hover {
+      background: var(--red-50);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text2);
+      border: none;
+      padding: 6px 8px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    /* IMAGE UPLOAD */
+    .img-upload-area {
+      border: 1.5px dashed var(--border2);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      background: var(--bg);
+    }
+
+    .img-upload-area:hover {
+      border-color: var(--amber-200);
+      background: var(--amber-50);
+    }
+
+    .img-upload-area.has-img {
+      border-style: solid;
+      border-color: var(--amber-200);
+      padding: 8px;
+    }
+
+    .img-upload-area i {
+      font-size: 26px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .img-upload-area p {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    .img-preview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: var(--radius-sm);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .img-remove {
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      color: var(--red-400);
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .img-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .img-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      margin-bottom: 5px;
+    }
+
+    /* SUBJECT BADGES */
+    .sbadge {
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--gray-50);
+      color: var(--gray-600);
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid var(--border2);
+      background: #fff;
+      color: var(--text2);
+      transition: all .15s;
+      font-family: inherit;
+    }
+
+    .filter-btn.active {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border-color: var(--amber-200);
+      font-weight: 500;
+    }
+
+    /* Q ITEMS IN BANK */
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border .15s;
+    }
+
+    .q-item:hover {
+      border-color: var(--amber-200);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-text-preview {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .q-img-thumb {
+      width: 50px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .retry-badge {
+      font-size: 11px;
+      color: var(--text3);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* SINGLE Q VIEW */
+    .q-view-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-view-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .q-view-img {
+      max-width: 100%;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      cursor: zoom-in;
+    }
+
+    .review-section {
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal-600);
+      margin-bottom: 8px;
+    }
+
+    .review-answer {
+      font-size: 14px;
+      color: var(--teal-800);
+      line-height: 1.7;
+    }
+
+    .retry-counter {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: fit-content;
+    }
+
+    .retry-counter button {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: #fff;
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--text2);
+      transition: background .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .retry-counter button:hover {
+      background: var(--bg2);
+    }
+
+    .retry-counter span {
+      min-width: 52px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0 10px;
+      border-left: 1px solid var(--border2);
+      border-right: 1px solid var(--border2);
+      line-height: 44px;
+    }
+
+    .mode-toggle {
+      display: flex;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: fit-content;
+    }
+
+    .mode-btn {
+      padding: 7px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text2);
+      transition: all .15s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text3);
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-val.amber {
+      color: var(--amber-400);
+    }
+
+    .stat-val.teal {
+      color: var(--teal-400);
+    }
+
+    .stat-val.coral {
+      color: var(--coral-400);
+    }
+
+    .stat-val.purple {
+      color: var(--purple-400);
+    }
+
+    /* ANALYSIS */
+    .analysis-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .analysis-label {
+      font-size: 13px;
+      color: var(--text);
+      min-width: 120px;
+    }
+
+    .analysis-bar-wrap {
+      flex: 1;
+      background: var(--bg2);
+      border-radius: 4px;
+      height: 9px;
+      overflow: hidden;
+    }
+
+    .analysis-bar {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .analysis-pct {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    /* WEAK */
+    .weak-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .weak-row:last-child {
+      border-bottom: none;
+    }
+
+    .weak-rank {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text3);
+      min-width: 20px;
+    }
+
+    .weak-name {
+      flex: 1;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .weak-count {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--coral-50);
+      color: var(--coral-600);
+      font-weight: 500;
+    }
+
+    .weak-bar-wrap {
+      width: 80px;
+      background: var(--bg2);
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden;
+    }
+
+    .weak-bar {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--coral-400);
+    }
+
+    /* EXAM */
+    .exam-q {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .exam-q-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text3);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .exam-q-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .exam-q-img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .answer-area {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .answer-area label {
+      font-size: 11px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    .score-btn {
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid;
+      transition: all .12s;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .score-correct {
+      border-color: var(--teal-100);
+      color: var(--teal-600);
+    }
+
+    .score-correct.chosen {
+      background: var(--teal-100);
+      color: var(--teal-800);
+    }
+
+    .score-wrong {
+      border-color: var(--red-200);
+      color: var(--red-400);
+    }
+
+    .score-wrong.chosen {
+      background: var(--red-100);
+      color: var(--red-600);
+    }
+
+    /* CAUSE SLIDERS */
+    .cause-row-sl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .cause-name-sl {
+      font-size: 12px;
+      color: var(--text);
+      min-width: 120px;
+    }
+
+    .cause-pct-sl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-text);
+      min-width: 32px;
+      text-align: right;
+    }
+
+    /* NOTEBOOKS */
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nb-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: all .15s;
+      position: relative;
+    }
+
+    .nb-card:hover {
+      border-color: var(--amber-200);
+      box-shadow: 0 2px 8px rgba(186, 117, 23, .08);
+    }
+
+    .nb-card-icon {
+      font-size: 26px;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .nb-card-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .nb-card-count {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .folder-section {
+      margin-bottom: 18px;
+    }
+
+    .folder-section-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .folder-section-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .folder-chevron {
+      font-size: 14px;
+      color: var(--text3);
+      transition: transform .2s;
+    }
+
+    .folder-section-head.collapsed .folder-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .folder-contents {
+      display: block;
+    }
+
+    .folder-contents.collapsed {
+      display: none;
+    }
+
+    /* SIDEBAR */
+    .sidebar-logo {
+      padding: 18px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .nav-section {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text3);
+      padding: 10px 16px 4px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text2);
+      transition: all .15s;
+      margin: 1px 8px;
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-light);
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      background: var(--accent);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-item i {
+      font-size: 16px;
+    }
+
+    .nav-folder {
+      margin: 2px 8px;
+    }
+
+    .folder-head-nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text2);
+      border-radius: var(--radius-sm);
+      transition: all .15s;
+      user-select: none;
+    }
+
+    .folder-head-nav:hover {
+      background: var(--bg2);
+    }
+
+    .folder-head-nav i.fi {
+      font-size: 15px;
+      color: var(--amber-400);
+    }
+
+    .folder-head-nav i.cv {
+      font-size: 12px;
+      color: var(--text3);
+      margin-left: auto;
+      transition: transform .2s;
+    }
+
+    .folder-head-nav.open i.cv {
+      transform: rotate(90deg);
+    }
+
+    .folder-children-nav {
+      display: none;
+      padding-left: 10px;
+    }
+
+    .folder-children-nav.open {
+      display: block;
+    }
+
+    .notebook-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text2);
+      border-radius: var(--radius-sm);
+      transition: all .15s;
+      margin: 1px 0;
+    }
+
+    .notebook-nav-item:hover {
+      background: var(--bg2);
+    }
+
+    .notebook-nav-item.active {
+      background: var(--accent-light);
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    /* MOBILE BANK */
+    .m-nb-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .m-nb-item:last-child {
+      border-bottom: none;
+    }
+
+    .m-nb-icon {
+      font-size: 26px;
+    }
+
+    .m-nb-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .m-nb-count {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    .m-folder-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .m-folder-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .38);
+      z-index: 500;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      width: 440px;
+      max-width: 92vw;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* SUCCESS OVERLAY */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+
+    .success-overlay.show {
+      opacity: 1;
+    }
+
+    .success-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transform: scale(.85);
+      transition: transform .25s;
+    }
+
+    .success-overlay.show .success-box {
+      transform: scale(1);
+    }
+
+    .success-check {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--teal-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-check i {
+      font-size: 36px;
+      color: #fff;
+    }
+
+    .success-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .8);
+      z-index: 600;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: var(--radius);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #fff;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 700;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all .25s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* EMPTY */
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text3);
+    }
+
+    .empty i {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .empty p {
+      font-size: 13px;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -.4px;
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--text3);
+      margin-top: 3px;
+    }
+
+    /* RESULT */
+    .result-card {
+      background: var(--bg2);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    /* SUGGESTION */
+    .suggestion-item {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-50);
+      border: 1px solid var(--amber-100);
+      margin-bottom: 8px;
+    }
+
+    .suggestion-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber-800);
+      margin-bottom: 2px;
+    }
+
+    .suggestion-desc {
+      font-size: 12px;
+      color: var(--amber-600);
+      line-height: 1.5;
+    }
+
+    /* TAG SETTINGS */
+    .tag-setting-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag-setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .tag-setting-name {
+      flex: 1;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-item {
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text2);
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+      margin-bottom: -1px;
+    }
+
+    .tab-item.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* NOTEBOOK ICON PICKER */
+    .nb-icon-opt.nb-icon-selected {
+      background: var(--amber-100);
+      border-color: var(--amber-200) !important;
+      outline: 2px solid var(--amber-400);
+    }
+
+    /* QUESTION TYPE BADGE */
+    .qtype-badge {
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--purple-50);
+      color: var(--purple-400);
+      border: 1px solid var(--purple-100);
+    }
+
+    /* SORT BAR */
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-btn {
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      cursor: pointer;
+      border: 1px solid var(--border2);
+      background: #fff;
+      color: var(--text2);
+      transition: all .15s;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sort-btn.active {
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border-color: var(--blue-100);
+      font-weight: 500;
+    }
+
+    .sort-btn i {
+      font-size: 12px;
+    }
+
+    /* IMPORT/EXPORT */
+    .io-section {
+      margin-bottom: 18px;
+    }
+
+    .io-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .io-section-title i {
+      font-size: 14px;
+      color: var(--text3);
+    }
+
+    .io-scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .io-scope-card {
+      border: 1.5px solid var(--border2);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      cursor: pointer;
+      transition: all .15s;
+      text-align: center;
+    }
+
+    .io-scope-card:hover {
+      border-color: var(--amber-200);
+      background: var(--amber-50);
+    }
+
+    .io-scope-card.selected {
+      border-color: var(--accent);
+      background: var(--amber-light);
+    }
+
+    .io-scope-card-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .io-scope-card-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text2);
+    }
+
+    .io-sub-select {
+      margin-top: 8px;
+    }
+
+    .import-drop {
+      border: 2px dashed var(--border2);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .import-drop:hover,
+    .import-drop.drag-over {
+      border-color: var(--accent);
+      background: var(--amber-light);
+    }
+
+    .import-drop i {
+      font-size: 32px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .import-drop p {
+      font-size: 13px;
+      color: var(--text2);
+    }
+
+    .import-drop p small {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .import-result {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .import-result.ok {
+      background: var(--teal-50);
+      color: var(--teal-800);
+      border: 1px solid var(--teal-100);
+    }
+
+    .import-result.err {
+      background: var(--red-50);
+      color: var(--red-600);
+      border: 1px solid var(--red-100);
+    }
+
+    /* AI */
+    @keyframes ai-spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .ai-spin {
+      animation: ai-spin 1s linear infinite;
+      display: inline-block;
+    }
+
+    /* EXPORT CARD */
+    #export-card-wrap {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      z-index: -1;
+    }
+
+    .export-card {
+      width: 640px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+
+    .export-card-header {
+      background: #1A1A18;
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .export-card-brand {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .5px;
+    }
+
+    .export-card-brand strong {
+      display: block;
+      font-size: 15px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 1px;
+      letter-spacing: -.2px;
+    }
+
+    .export-card-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .export-card-sbadge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #FAC775;
+      color: #854F0B;
+    }
+
+    .export-card-qtype {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #EEEDFE;
+      color: #7F77DD;
+    }
+
+    .export-card-body {
+      padding: 22px 24px;
+    }
+
+    .export-card-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #9A9A94;
+      margin-bottom: 8px;
+    }
+
+    .export-card-question {
+      font-size: 15px;
+      color: #1A1A18;
+      line-height: 1.8;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+
+    .export-card-divider {
+      height: 1px;
+      background: rgba(0, 0, 0, .07);
+      margin: 16px 0;
+    }
+
+    .export-card-answer {
+      font-size: 14px;
+      color: #2A2A28;
+      line-height: 1.75;
+      word-break: break-all;
+    }
+
+    .export-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .export-card-tag {
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: #FAEEDA;
+      color: #854F0B;
+      font-weight: 500;
+    }
+
+    .export-card-tag.ec-main {
+      background: #1A1A18;
+      color: #fff;
+    }
+
+    .export-card-cause-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .export-card-cause-label {
+      font-size: 12px;
+      color: #5A5A56;
+      min-width: 90px;
+      flex-shrink: 0;
+    }
+
+    .export-card-cause-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: #F1EFE8;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .export-card-cause-bar {
+      height: 100%;
+      background: #BA7517;
+      border-radius: 3px;
+    }
+
+    .export-card-cause-pct {
+      font-size: 11px;
+      color: #9A9A94;
+      min-width: 32px;
+      text-align: right;
+    }
+
+    .export-card-footer {
+      background: #FAFAF8;
+      border-top: 1px solid rgba(0, 0, 0, .07);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .export-card-footer-left {
+      font-size: 10px;
+      color: #C8C6BF;
+    }
+
+    .export-card-footer-right {
+      font-size: 10px;
+      color: #C8C6BF;
+      font-style: italic;
+    }
+
+    .export-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .export-overlay-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 14px;
+      color: #5A5A56;
+    }
+
+    .export-overlay-box i {
+      font-size: 28px;
+      color: #BA7517;
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- VIEW BAR -->
+  <div id="view-bar">
+    <div class="vb-logo">知不足斋 <span>攻玉录</span></div>
+    <div class="vb-switch">
+      <button class="vb-btn active" id="vb-desktop" onclick="setView('desktop')"><i
+          class="ti ti-device-laptop"></i>电脑</button>
+      <button class="vb-btn" id="vb-mobile" onclick="setView('mobile')"><i class="ti ti-device-mobile"></i>手机</button>
+    </div>
+    <div class="vb-hint" style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.5px">cinnamonyy</div>
+  </div>
+
+  <!-- SUCCESS OVERLAY -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-box">
+      <div class="success-check"><i class="ti ti-check"></i></div>
+      <div class="success-text">录入成功！</div>
+    </div>
+  </div>
+
+  <!-- DESKTOP -->
+  <div id="app-desktop">
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-text">📚 知不足斋</div>
+        <div class="logo-sub">攻玉录 · 错题学习助手</div>
+      </div>
+      <div class="sidebar-scroll">
+        <div class="nav-section">主功能</div>
+        <div class="nav-item active" onclick="dShow('add')"><i class="ti ti-pencil-plus"></i>录入错题</div>
+        <div class="nav-section">错题本</div>
+        <div class="nav-item" onclick="dShow('bank')"><i class="ti ti-books"></i>错题合辑</div>
+        <div class="nav-section">学习</div>
+        <div class="nav-item" onclick="dShow('analysis')"><i class="ti ti-chart-donut"></i>错因分析</div>
+        <div class="nav-item" onclick="dShow('weak')"><i class="ti ti-target-arrow"></i>薄弱板块</div>
+        <div class="nav-item" onclick="dShow('exam')"><i class="ti ti-file-text"></i>智能组卷</div>
+        <div class="nav-section">工具</div>
+        <div class="nav-item" onclick="dShow('tagsettings')"><i class="ti ti-tag"></i>标签设置</div>
+        <div class="nav-item" onclick="dShow('dataio')"><i class="ti ti-database-export"></i>数据管理</div>
+      </div>
+      <div style="padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0">
+        <div class="nav-item" style="margin:0" onclick="openModal('mo-about')"><i class="ti ti-info-circle"></i>关于</div>
+      </div>
+    </div>
+    <div class="d-main">
+      <!-- 录入 -->
+      <div class="page active" id="d-page-add">
+        <div class="page-header">
+          <div class="page-title">录入错题</div>
+          <div class="page-sub">上传题目与答案，完成知识点标注与错因分析</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-file-description"></i>题目信息</div>
+          <div class="form-group">
+            <label>学科（单选）</label>
+            <div class="tag-grid" id="d-subject-tags"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0"><label>存入错题本</label><select id="d-notebook"></select></div>
+            <div class="form-group" style="margin-bottom:0"><label>学段</label>
+              <select id="d-level">
+                <option value="">选择学段</option>
+                <option value="primary">小学</option>
+                <option value="junior">初中</option>
+                <option value="senior">高中</option>
+                <option value="college">大学</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:12px"><label>题型</label>
+            <div class="tag-grid" id="d-qtype-tags">
+              <span class="tag" onclick="selQType('d','选择题')">选择题</span>
+              <span class="tag" onclick="selQType('d','填空题')">填空题</span>
+              <span class="tag" onclick="selQType('d','大题-计算题')">大题-计算题</span>
+              <span class="tag" onclick="selQType('d','大题-证明题')">大题-证明题</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:12px"><label>题目内容</label><textarea id="d-question"
+              placeholder="粘贴或输入题目原文…" rows="4"></textarea></div>
+          <div class="img-row">
+            <div>
+              <div class="img-label">题目图片（可选）</div>
+              <div class="img-upload-area" id="dq-area" tabindex="0"
+                onclick="document.getElementById('dq-file').click()" onmousedown="setAIK('dq')" onfocus="setAIK('dq')">
+                <i class="ti ti-photo-up"></i>
+                <p>点击上传 / Ctrl+V 粘贴</p>
+                <input type="file" id="dq-file" accept="image/*" style="display:none" onchange="handleImg('dq',this)">
+              </div><span class="img-remove" id="dq-rm" style="display:none" onclick="removeImg('dq')">✕ 移除</span>
+            </div>
+            <div>
+              <div class="img-label">答案图片（可选）</div>
+              <div class="img-upload-area" id="da-area" tabindex="0"
+                onclick="document.getElementById('da-file').click()" onmousedown="setAIK('da')" onfocus="setAIK('da')">
+                <i class="ti ti-photo-up"></i>
+                <p>点击上传 / Ctrl+V 粘贴</p>
+                <input type="file" id="da-file" accept="image/*" style="display:none" onchange="handleImg('da',this)">
+              </div><span class="img-remove" id="da-rm" style="display:none" onclick="removeImg('da')">✕ 移除</span>
+            </div>
+          </div>
+          <div class="form-group"><label>正确答案（文字）</label><textarea id="d-answer" placeholder="输入正确答案或解析…"
+              rows="3"></textarea></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-tags"></i>知识点标注</div>
+          <div class="form-group"><label>主属性（单选）</label>
+            <div class="tag-grid" id="d-main-tags"></div>
+          </div>
+          <div class="form-group"><label>副属性（多选）</label>
+            <div class="tag-grid" id="d-sub-tags"></div>
+          </div>
+          <div class="form-group"><label>自定义知识点</label>
+            <div style="display:flex;gap:8px"><input type="text" id="d-custom-tag" placeholder="输入后点添加…"><button
+                class="btn btn-outline btn-sm" onclick="addCustomTag('d')"><i class="ti ti-plus"></i>添加</button></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0"><label>题目重难点（自述）</label><input type="text" id="d-note"
+              placeholder="用自己的话描述难点…"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-mood-confused"></i>错因量表</div>
+          <div style="margin-bottom:10px;font-size:12px;color:var(--text3)">先勾选相关错因，再调节占比（合计不超过100%）</div>
+          <div class="tag-grid" style="margin-bottom:14px" id="d-cause-chips"></div>
+          <div id="d-cause-sliders"></div>
+          <div style="display:flex;gap:8px;margin-bottom:8px"><input type="text" id="d-custom-cause"
+              placeholder="自定义错因…"><button class="btn btn-outline btn-sm" onclick="addCustomCause('d')"><i
+                class="ti ti-plus"></i>添加</button></div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:14px">合计：<span id="d-cause-total"
+              style="font-weight:500;color:var(--text2)">0%</span></div>
+          <div style="border-top:1px solid var(--border);padding-top:14px">
+            <label style="font-size:12px;font-weight:500;color:var(--text2);display:block;margin-bottom:6px">感想</label>
+            <textarea id="d-reflection" placeholder="当时为什么做错？思路哪里出了问题？…" rows="3"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-bottom:40px">
+          <button class="btn btn-outline" onclick="clearForm('d')"><i class="ti ti-refresh"></i>清空</button>
+          <button class="btn btn-primary" id="d-save-btn" onclick="saveQ('d')"><i class="ti ti-check"></i>存入错题集</button>
+        </div>
+      </div>
+      <!-- 错题本 -->
+      <div class="page" id="d-page-bank">
+        <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div>
+            <div class="page-title" id="d-bank-title">错题合辑</div>
+            <div class="page-sub" id="d-bank-sub">管理你的错题本与文件夹</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn btn-outline btn-sm" onclick="openModal('mo-folder')"><i
+                class="ti ti-folder-plus"></i>新建文件夹</button>
+            <button class="btn btn-outline btn-sm" onclick="openNbModal(null)"><i class="ti ti-plus"></i>新建错题本</button>
+          </div>
+        </div>
+        <div id="d-bank-overview"></div>
+        <div id="d-bank-qlist" style="display:none">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <button class="btn btn-ghost btn-sm" onclick="dBankBack()"><i class="ti ti-arrow-left"></i>返回</button>
+            <div class="filter-bar" style="margin-bottom:0;flex:1" id="d-bank-filters"></div>
+          </div>
+          <div class="sort-bar" id="d-sort-bar">
+            <span style="font-size:11px;color:var(--text3);margin-right:2px">排序：</span>
+            <button class="sort-btn active" id="dsb-date" onclick="setNbSort('date')"><i
+                class="ti ti-clock"></i>录入时间</button>
+            <button class="sort-btn" id="dsb-main" onclick="setNbSort('main')"><i class="ti ti-tag"></i>主属性</button>
+            <button class="sort-btn" id="dsb-cause" onclick="setNbSort('cause')"><i
+                class="ti ti-mood-confused"></i>错因</button>
+          </div>
+          <div id="d-bank-list"></div>
+        </div>
+        <!-- single question view -->
+        <div id="d-q-view" style="display:none">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+            <button class="btn btn-ghost btn-sm" onclick="dQViewBack()"><i class="ti ti-arrow-left"></i>返回</button>
+            <div class="mode-toggle">
+              <button class="mode-btn" id="d-mode-redo" onclick="setMode('d','redo')">重做模式</button>
+              <button class="mode-btn active" id="d-mode-review" onclick="setMode('d','review')">复习模式</button>
+            </div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+              <button class="btn btn-outline btn-sm" onclick="exportQCard('d')" title="导出为图片"><i
+                  class="ti ti-photo-down"></i>导出图片</button>
+              <span style="font-size:12px;color:var(--text3)">重做次数</span>
+              <div class="retry-counter">
+                <button onclick="adjustRetry('d',-1)">−</button>
+                <span id="d-retry-count">0</span>
+                <button onclick="adjustRetry('d',1)">+</button>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="editQ('d')" title="编辑此题"><i
+                  class="ti ti-edit"></i>编辑</button>
+              <button class="btn btn-danger btn-sm" onclick="askDelCurrentQ('d')" title="删除此题"><i
+                  class="ti ti-trash"></i></button>
+            </div>
+          </div>
+          <div id="d-q-view-content"></div>
+        </div>
+      </div>
+      <!-- 练习 -->
+      <div class="page" id="d-page-practice">
+        <div class="page-header">
+          <div class="page-title">错题练习</div>
+          <div class="page-sub">随机抽题，即时对答案</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-settings"></i>练习设置</div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0"><label>学科</label>
+              <select id="d-prac-subj">
+                <option value="">全部</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0"><label>题目数量</label>
+              <input type="number" id="d-prac-cnt" value="10" min="1" max="100" placeholder="输入数量">
+            </div>
+          </div>
+          <div style="margin-top:12px"><button class="btn btn-primary" onclick="startPractice('d')"><i
+                class="ti ti-player-play"></i>开始练习</button></div>
+        </div>
+        <div id="d-prac-list"></div>
+      </div>
+      <!-- 分析 -->
+      <div class="page" id="d-page-analysis">
+        <div class="page-header">
+          <div class="page-title">错因分析</div>
+          <div class="page-sub">全部错题的错因汇总</div>
+        </div>
+        <div class="stats-grid" id="d-analysis-stats"></div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-bar"></i>错因分布</div>
+          <div id="d-cause-breakdown"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-bulb"></i>改进建议</div>
+          <div id="d-suggestions"></div>
+        </div>
+      </div>
+      <!-- 薄弱 -->
+      <div class="page" id="d-page-weak">
+        <div class="page-header">
+          <div class="page-title">薄弱板块</div>
+          <div class="page-sub">基于错题频率识别薄弱知识点</div>
+        </div>
+        <div class="card" id="d-weak-content"></div>
+      </div>
+      <!-- 组卷 -->
+      <div class="page" id="d-page-exam">
+        <div class="page-header">
+          <div class="page-title">智能组卷</div>
+          <div class="page-sub">从错题库自动组成练习卷，或手动挑选题目</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-settings"></i>组卷设置</div>
+          <div class="form-row">
+            <div class="form-group"><label>试卷类型</label>
+              <select id="d-exam-type" onchange="onExamTypeChange('d',this.value)">
+                <option value="comprehensive">综合卷</option>
+                <option value="subject">单科专题卷</option>
+                <option value="weak">薄弱知识点卷</option>
+                <option value="cause">针对特定错因</option>
+                <option value="manual">手动挑选题目</option>
+              </select>
+            </div>
+            <div class="form-group" id="d-exam-cnt-wrap"><label>题目数量</label><input type="number" id="d-exam-cnt"
+                value="10" min="1" max="100"></div>
+          </div>
+          <div class="form-group" id="d-exam-subj-wrap"><label>学科</label><select id="d-exam-subj"></select></div>
+          <div class="form-group" id="d-exam-cause-wrap" style="display:none"><label>目标错因</label><select
+              id="d-exam-cause"></select></div>
+          <div id="d-exam-manual-wrap" style="display:none">
+            <div class="form-row">
+              <div class="form-group"><label>选择错题本</label><select id="d-exam-manual-nb"
+                  onchange="renderManualPicker('d')"></select></div>
+              <div class="form-group"><label>按题型筛选</label>
+                <select id="d-exam-manual-qtype" onchange="renderManualPicker('d')">
+                  <option value="">全部题型</option>
+                  <option value="选择题">选择题</option>
+                  <option value="填空题">填空题</option>
+                  <option value="大题-计算题">大题-计算题</option>
+                  <option value="大题-证明题">大题-证明题</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+              <span style="font-size:12px;color:var(--text2);font-weight:500">勾选要加入试卷的题目</span>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-outline btn-xs" onclick="manualSelectAll('d',true)">全选</button>
+                <button class="btn btn-outline btn-xs" onclick="manualSelectAll('d',false)">全不选</button>
+              </div>
+            </div>
+            <div id="d-exam-manual-list"
+              style="max-height:360px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px">
+            </div>
+            <div style="margin-top:8px;font-size:12px;color:var(--text3)">已选 <span id="d-manual-count"
+                style="font-weight:600;color:var(--accent)">0</span> 道题</div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:4px" onclick="generateExam('d')"><i
+              class="ti ti-wand"></i>生成试卷</button>
+        </div>
+        <div class="card" id="d-exam-preview" style="display:none">
+          <div class="card-title"><i class="ti ti-file-check"></i>已生成试卷</div>
+          <div id="d-exam-preview-info" style="font-size:13px;color:var(--text2);margin-bottom:12px"></div>
+          <button class="btn btn-primary" onclick="dShow('doexam')"><i class="ti ti-writing"></i>开始答题</button>
+        </div>
+      </div>
+      <!-- 试卷 -->
+      <div class="page" id="d-page-doexam">
+        <div id="d-doexam-content"></div>
+      </div>
+      <!-- 标签设置 -->
+      <div class="page" id="d-page-tagsettings">
+        <div class="page-header">
+          <div class="page-title">标签设置</div>
+          <div class="page-sub">管理学科、知识点、错因等所有标签</div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item active" onclick="setTagTab('subject')">学科</div>
+          <div class="tab-item" onclick="setTagTab('knowledge')">知识点</div>
+          <div class="tab-item" onclick="setTagTab('cause')">错因</div>
+        </div>
+        <div id="tag-settings-content"></div>
+      </div>
+      <!-- 数据管理 -->
+      <div class="page" id="d-page-dataio">
+        <div class="page-header">
+          <div class="page-title">数据管理</div>
+          <div class="page-sub">导出备份 · 导入合并，数据永不丢失</div>
+        </div>
+        <div class="card">
+          <div class="io-section">
+            <div class="io-section-title"><i class="ti ti-download"></i>导出数据</div>
+            <p style="font-size:13px;color:var(--text2);margin-bottom:14px">选择导出范围，生成 JSON 文件保存到本地。导出不影响当前数据。</p>
+            <div class="io-scope-grid" id="export-scope-grid">
+              <div class="io-scope-card selected" onclick="selectExportScope('all',this)">
+                <div class="io-scope-card-icon">🗂️</div>
+                <div class="io-scope-card-label">全量导出</div>
+              </div>
+              <div class="io-scope-card" onclick="selectExportScope('folder',this)">
+                <div class="io-scope-card-icon">📁</div>
+                <div class="io-scope-card-label">按文件夹</div>
+              </div>
+              <div class="io-scope-card" onclick="selectExportScope('notebook',this)">
+                <div class="io-scope-card-icon">📘</div>
+                <div class="io-scope-card-label">按错题本</div>
+              </div>
+            </div>
+            <div id="export-folder-sel" class="io-sub-select" style="display:none">
+              <select id="export-folder-id" style="width:100%">
+                <option value="">选择文件夹…</option>
+              </select>
+            </div>
+            <div id="export-nb-sel" class="io-sub-select" style="display:none">
+              <select id="export-nb-id" style="width:100%">
+                <option value="">选择错题本…</option>
+              </select>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+              <button class="btn btn-primary" onclick="doExport()"><i class="ti ti-download"></i>导出 JSON</button>
+              <span id="export-info" style="font-size:12px;color:var(--text3)"></span>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:18px">
+            <div class="io-section-title"><i class="ti ti-upload"></i>导入数据（合并）</div>
+            <p style="font-size:13px;color:var(--text2);margin-bottom:14px">
+              导入会将文件中的题目、错题本、文件夹<strong>追加</strong>到现有数据，不删除任何已有内容。题目 ID 自动重新生成避免冲突。</p>
+            <div class="import-drop" id="import-drop-d" onclick="document.getElementById('import-file-d').click()"
+              ondragover="event.preventDefault();this.classList.add('drag-over')"
+              ondragleave="this.classList.remove('drag-over')" ondrop="handleImportDrop(event,'d')">
+              <i class="ti ti-file-upload"></i>
+              <p>点击选择 JSON 文件，或拖拽到此处<br><small>仅支持本软件导出的 .json 文件</small></p>
+              <input type="file" id="import-file-d" accept=".json" style="display:none"
+                onchange="handleImportFile(this,'d')">
+            </div>
+            <div id="import-result-d"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div id="app-mobile-wrap">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="m-app">
+          <div class="m-header">
+            <span class="m-header-back" id="m-back" style="display:none" onclick="mBack()"><i
+                class="ti ti-arrow-left"></i></span>
+            <span class="m-header-title" id="m-title">录入错题</span>
+          </div>
+          <div class="m-body" id="m-body">
+
+            <!-- 录入 -->
+            <div id="m-page-add">
+              <div class="card">
+                <div class="card-title"><i class="ti ti-file-description"></i>题目信息</div>
+                <div class="form-group"><label>学科（单选）</label>
+                  <div class="tag-grid" id="m-subject-tags"></div>
+                </div>
+                <div class="form-group"><label>存入错题本</label><select id="m-notebook"></select></div>
+                <div class="form-group"><label>学段</label>
+                  <select id="m-level">
+                    <option value="">选择学段</option>
+                    <option value="primary">小学</option>
+                    <option value="junior">初中</option>
+                    <option value="senior">高中</option>
+                    <option value="college">大学</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>题型</label>
+                  <div class="tag-grid" id="m-qtype-tags">
+                    <span class="tag" onclick="selQType('m','选择题')">选择题</span>
+                    <span class="tag" onclick="selQType('m','填空题')">填空题</span>
+                    <span class="tag" onclick="selQType('m','大题-计算题')">大题-计算题</span>
+                    <span class="tag" onclick="selQType('m','大题-证明题')">大题-证明题</span>
+                  </div>
+                </div>
+                <div class="form-group"><label>题目内容</label><textarea id="m-question" placeholder="粘贴或输入题目原文…"
+                    rows="3"></textarea></div>
+                <div class="form-group">
+                  <div class="img-label">题目图片（可选）</div>
+                  <div class="img-upload-area" id="mq-area" onclick="document.getElementById('mq-file').click()">
+                    <i class="ti ti-photo-up"></i>
+                    <p>点击选择照片或相册</p>
+                    <input type="file" id="mq-file" accept="image/*" style="display:none"
+                      onchange="handleImg('mq',this)">
+                  </div><span class="img-remove" id="mq-rm" style="display:none" onclick="removeImg('mq')">✕ 移除</span>
+                </div>
+                <div class="form-group"><label>正确答案（文字）</label><textarea id="m-answer" placeholder="输入正确答案或解析…"
+                    rows="3"></textarea></div>
+                <div class="form-group">
+                  <div class="img-label">答案图片（可选）</div>
+                  <div class="img-upload-area" id="ma-area" onclick="document.getElementById('ma-file').click()">
+                    <i class="ti ti-photo-up"></i>
+                    <p>点击选择照片或相册</p>
+                    <input type="file" id="ma-file" accept="image/*" style="display:none"
+                      onchange="handleImg('ma',this)">
+                  </div><span class="img-remove" id="ma-rm" style="display:none" onclick="removeImg('ma')">✕ 移除</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-tags"></i>知识点标注</div>
+                <div class="form-group"><label>主属性（单选）</label>
+                  <div class="tag-grid" id="m-main-tags"></div>
+                </div>
+                <div class="form-group"><label>副属性（多选）</label>
+                  <div class="tag-grid" id="m-sub-tags"></div>
+                </div>
+                <div class="form-group"><label>自定义知识点</label>
+                  <div style="display:flex;gap:6px"><input type="text" id="m-custom-tag" placeholder="输入后点添加…"><button
+                      class="btn btn-outline btn-sm" onclick="addCustomTag('m')"><i class="ti ti-plus"></i>添加</button>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:0"><label>题目重难点（自述）</label><input type="text" id="m-note"
+                    placeholder="用自己的话描述难点…"></div>
+              </div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-mood-confused"></i>错因量表</div>
+                <div style="margin-bottom:10px;font-size:12px;color:var(--text3)">先勾选相关错因，再调节占比（合计不超过100%）</div>
+                <div class="tag-grid" style="margin-bottom:14px" id="m-cause-chips"></div>
+                <div id="m-cause-sliders"></div>
+                <div style="display:flex;gap:6px;margin-bottom:8px"><input type="text" id="m-custom-cause"
+                    placeholder="自定义错因…"><button class="btn btn-outline btn-sm" onclick="addCustomCause('m')"><i
+                      class="ti ti-plus"></i>添加</button></div>
+                <div style="font-size:12px;color:var(--text3);margin-bottom:14px">合计：<span id="m-cause-total"
+                    style="font-weight:500;color:var(--text2)">0%</span></div>
+                <div style="border-top:1px solid var(--border);padding-top:12px">
+                  <label
+                    style="font-size:12px;font-weight:500;color:var(--text2);display:block;margin-bottom:6px">感想</label>
+                  <textarea id="m-reflection" placeholder="当时为什么做错？思路哪里出了问题？…" rows="3"></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-block" id="m-save-btn" onclick="saveQ('m')" style="margin-bottom:10px"><i
+                  class="ti ti-check"></i>存入错题集</button>
+              <button class="btn btn-outline btn-block" onclick="clearForm('m')"><i
+                  class="ti ti-refresh"></i>清空</button>
+            </div>
+
+            <!-- 错题合辑 -->
+            <div id="m-page-bank" style="display:none">
+              <div id="m-bank-content"></div>
+            </div>
+
+            <!-- 错因分析 -->
+            <div id="m-page-analysis" style="display:none">
+              <div class="stats-grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"
+                id="m-analysis-stats"></div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-chart-bar"></i>错因分布</div>
+                <div id="m-cause-breakdown"></div>
+              </div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-bulb"></i>改进建议</div>
+                <div id="m-suggestions"></div>
+              </div>
+            </div>
+
+            <!-- 更多（薄弱板块 + 智能组卷 + 标签设置） -->
+            <div id="m-page-more" style="display:none">
+              <div class="card">
+                <div class="card-title"><i class="ti ti-target-arrow"></i>薄弱板块</div>
+                <div id="m-weak-content"></div>
+              </div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-file-text"></i>智能组卷</div>
+                <div class="form-group"><label>类型</label>
+                  <select id="m-exam-type" onchange="onExamTypeChange('m',this.value)">
+                    <option value="comprehensive">综合卷</option>
+                    <option value="subject">单科专题卷</option>
+                    <option value="weak">薄弱知识点卷</option>
+                    <option value="cause">针对特定错因</option>
+                    <option value="manual">手动挑选题目</option>
+                  </select>
+                </div>
+                <div class="form-group" id="m-exam-subj-wrap"><label>学科</label><select id="m-exam-subj"></select></div>
+                <div class="form-group" id="m-exam-cause-wrap" style="display:none"><label>目标错因</label><select
+                    id="m-exam-cause"></select></div>
+                <div class="form-group" id="m-exam-cnt-wrap"><label>题目数量</label><input type="number" id="m-exam-cnt"
+                    value="10" min="1" max="100"></div>
+                <div id="m-exam-manual-wrap" style="display:none">
+                  <div class="form-group"><label>选择错题本</label><select id="m-exam-manual-nb"
+                      onchange="renderManualPicker('m')"></select></div>
+                  <div class="form-group"><label>按题型筛选</label>
+                    <select id="m-exam-manual-qtype" onchange="renderManualPicker('m')">
+                      <option value="">全部题型</option>
+                      <option value="选择题">选择题</option>
+                      <option value="填空题">填空题</option>
+                      <option value="大题-计算题">大题-计算题</option>
+                      <option value="大题-证明题">大题-证明题</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                    <span style="font-size:12px;color:var(--text2);font-weight:500">勾选题目</span>
+                    <div style="display:flex;gap:6px">
+                      <button class="btn btn-outline btn-xs" onclick="manualSelectAll('m',true)">全选</button>
+                      <button class="btn btn-outline btn-xs" onclick="manualSelectAll('m',false)">全不选</button>
+                    </div>
+                  </div>
+                  <div id="m-exam-manual-list"
+                    style="max-height:280px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px;margin-bottom:6px">
+                  </div>
+                  <div style="font-size:12px;color:var(--text3);margin-bottom:8px">已选 <span id="m-manual-count"
+                      style="font-weight:600;color:var(--accent)">0</span> 道题</div>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="generateExam('m')"><i
+                    class="ti ti-wand"></i>生成试卷</button>
+                <div id="m-exam-preview" style="display:none;margin-top:12px">
+                  <div id="m-exam-preview-info" style="font-size:13px;color:var(--text2);margin-bottom:10px"></div>
+                  <button class="btn btn-primary btn-block" onclick="mShow('doexam')"><i
+                      class="ti ti-writing"></i>开始答题</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-tag"></i>标签设置</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button class="btn btn-outline btn-block" onclick="mShowTagSettings('subject')"><i
+                      class="ti ti-book"></i>学科标签</button>
+                  <button class="btn btn-outline btn-block" onclick="mShowTagSettings('knowledge')"><i
+                      class="ti ti-tags"></i>知识点标签</button>
+                  <button class="btn btn-outline btn-block" onclick="mShowTagSettings('cause')"><i
+                      class="ti ti-mood-confused"></i>错因标签</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title"><i class="ti ti-database-export"></i>数据管理</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button class="btn btn-outline btn-block" onclick="mShow('dataio')"><i class="ti ti-download"></i>导出 /
+                    导入数据</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 试卷答题 -->
+            <div id="m-page-doexam" style="display:none">
+              <div id="m-doexam-content"></div>
+            </div>
+
+            <!-- 单题详情 -->
+            <div id="m-page-qview" style="display:none">
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+                <div class="mode-toggle">
+                  <button class="mode-btn active" id="m-mode-redo" onclick="setMode('m','redo')">重做</button>
+                  <button class="mode-btn" id="m-mode-review" onclick="setMode('m','review')">复习</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button class="btn btn-outline btn-xs" onclick="exportQCard('m')" title="导出图片"><i
+                      class="ti ti-photo-down"></i></button>
+                  <span style="font-size:12px;color:var(--text3)">重做</span>
+                  <div class="retry-counter" style="transform:scale(0.85);transform-origin:right">
+                    <button onclick="adjustRetry('m',-1)">−</button>
+                    <span id="m-retry-count">0</span>
+                    <button onclick="adjustRetry('m',1)">+</button>
+                  </div>
+                  <button class="btn btn-outline btn-xs" onclick="editQ('m')" title="编辑"><i
+                      class="ti ti-edit"></i></button>
+                  <button class="btn btn-danger btn-xs" onclick="askDelCurrentQ('m')" title="删除"><i
+                      class="ti ti-trash"></i></button>
+                </div>
+              </div>
+              <div id="m-q-view-content"></div>
+            </div>
+
+            <!-- 标签设置子页 -->
+            <div id="m-page-tagsettings" style="display:none">
+              <div id="m-tag-settings-content"></div>
+            </div>
+
+            <!-- 数据管理子页 -->
+            <div id="m-page-dataio" style="display:none">
+              <div class="card">
+                <div class="io-section">
+                  <div class="io-section-title"><i class="ti ti-download"></i>导出数据</div>
+                  <div class="io-scope-grid" id="m-export-scope-grid">
+                    <div class="io-scope-card selected" onclick="selectExportScope('all',this,'m')">
+                      <div class="io-scope-card-icon">🗂️</div>
+                      <div class="io-scope-card-label">全量</div>
+                    </div>
+                    <div class="io-scope-card" onclick="selectExportScope('folder',this,'m')">
+                      <div class="io-scope-card-icon">📁</div>
+                      <div class="io-scope-card-label">文件夹</div>
+                    </div>
+                    <div class="io-scope-card" onclick="selectExportScope('notebook',this,'m')">
+                      <div class="io-scope-card-icon">📘</div>
+                      <div class="io-scope-card-label">错题本</div>
+                    </div>
+                  </div>
+                  <div id="m-export-folder-sel" class="io-sub-select" style="display:none">
+                    <select id="m-export-folder-id" style="width:100%">
+                      <option value="">选择文件夹…</option>
+                    </select>
+                  </div>
+                  <div id="m-export-nb-sel" class="io-sub-select" style="display:none">
+                    <select id="m-export-nb-id" style="width:100%">
+                      <option value="">选择错题本…</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="doExport('m')"><i
+                      class="ti ti-download"></i>导出 JSON</button>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:14px">
+                  <div class="io-section-title"><i class="ti ti-upload"></i>导入数据（合并）</div>
+                  <p style="font-size:12px;color:var(--text2);margin-bottom:10px">追加导入，不删除现有数据，ID 自动重新生成。</p>
+                  <div class="import-drop" onclick="document.getElementById('import-file-m').click()">
+                    <i class="ti ti-file-upload"></i>
+                    <p>点击选择 JSON 文件<br><small>仅支持本软件导出的文件</small></p>
+                    <input type="file" id="import-file-m" accept=".json" style="display:none"
+                      onchange="handleImportFile(this,'m')">
+                  </div>
+                  <div id="import-result-m"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="m-nav" id="m-nav">
+            <div class="m-nav-item active" onclick="mShow('add')"><i class="ti ti-pencil-plus"></i>录题</div>
+            <div class="m-nav-item" onclick="mShow('bank')"><i class="ti ti-books"></i>错题合辑</div>
+            <div class="m-nav-item" onclick="mShow('analysis')"><i class="ti ti-chart-donut"></i>分析</div>
+            <div class="m-nav-item" onclick="mShow('more')"><i class="ti ti-dots"></i>更多</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="mo-folder">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>新建文件夹</h3><button class="btn btn-ghost btn-sm" onclick="closeModal('mo-folder')"><i
+            class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>文件夹名称</label><input type="text" id="new-folder-name" placeholder="例如：高中数学、期末复习…">
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('mo-folder')">取消</button><button
+          class="btn btn-primary" onclick="createFolder()">创建</button></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="mo-nb">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>新建错题本</h3><button class="btn btn-ghost btn-sm" onclick="closeModal('mo-nb')"><i
+            class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>错题本名称</label><input type="text" id="new-nb-name" placeholder="例如：数学错题本…"></div>
+        <div class="form-group"><label>放入文件夹（可选）</label><select id="new-nb-folder">
+            <option value="">无（根目录）</option>
+          </select></div>
+        <div class="form-group" style="margin-bottom:0"><label>图标</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="nb-icon-picker">
+            <span class="nb-icon-opt nb-icon-selected" onclick="pickNbIcon(this,'📘')"
+              style="font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border2)">📘</span>
+            <span class="nb-icon-opt" onclick="pickNbIcon(this,'📗')"
+              style="font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border2)">📗</span>
+            <span class="nb-icon-opt" onclick="pickNbIcon(this,'📕')"
+              style="font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border2)">📕</span>
+            <span class="nb-icon-opt" onclick="pickNbIcon(this,'📙')"
+              style="font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border2)">📙</span>
+            <span class="nb-icon-opt" onclick="pickNbIcon(this,'📒')"
+              style="font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border2)">📒</span>
+            <span class="nb-icon-opt" onclick="pickNbIcon(this,'✏️')"
+              style="font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border2)">✏️</span>
+          </div>
+          <input type="hidden" id="new-nb-icon" value="📘">
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('mo-nb')">取消</button><button
+          class="btn btn-primary" onclick="createNotebook()">创建</button></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="mo-move-nb">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>移动错题本</h3><button class="btn btn-ghost btn-sm" onclick="closeModal('mo-move-nb')"><i
+            class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text2);margin-bottom:12px">将「<span id="move-nb-name"></span>」移动到：</p>
+        <div class="form-group"><label>目标文件夹</label><select id="move-nb-target">
+            <option value="">根目录（不在任何文件夹）</option>
+          </select></div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('mo-move-nb')">取消</button><button
+          class="btn btn-primary" onclick="doMoveNb()">移动</button></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="mo-delete">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>确认删除</h3><button class="btn btn-ghost btn-sm" onclick="closeModal('mo-delete')"><i
+            class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-msg" style="font-size:14px;color:var(--text);line-height:1.6"></p>
+      </div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('mo-delete')">取消</button><button
+          class="btn btn-danger" id="del-confirm-btn">删除</button></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="mo-add-tag">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="add-tag-title">新建标签</h3><button class="btn btn-ghost btn-sm" onclick="closeModal('mo-add-tag')"><i
+            class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>标签名称</label><input type="text" id="add-tag-name" placeholder="输入名称…"></div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('mo-add-tag')">取消</button><button
+          class="btn btn-primary" onclick="doAddTag()">添加</button></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="mo-about">
+    <div class="modal" style="max-width:360px;text-align:center">
+      <div class="modal-head" style="justify-content:flex-end;border-bottom:none;padding-bottom:0">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('mo-about')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" style="padding-top:4px;padding-bottom:28px">
+        <div style="font-size:26px;margin-bottom:6px">📚</div>
+        <div style="font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.3px;margin-bottom:2px">知不足斋</div>
+        <div style="font-size:13px;color:var(--amber-400);font-weight:500;margin-bottom:20px;letter-spacing:.5px">攻玉录
+        </div>
+        <div style="font-size:12px;color:var(--text3);line-height:2;margin-bottom:6px">
+          学然后知不足，教然后知困。<br>
+          <span style="font-size:11px">——《礼记·学记》</span>
+        </div>
+        <div style="font-size:12px;color:var(--text3);line-height:2;margin-bottom:24px">
+          他山之石，可以攻玉。<br>
+          <span style="font-size:11px">——《诗经·小雅·鹤鸣》</span>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:20px">
+          <div
+            style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">
+            开发者</div>
+          <div style="font-size:13px;color:var(--text);margin-bottom:4px">cinnamonyy &nbsp; gyy07</div>
+          <div style="font-size:12px;color:var(--text3)">Claude (Anthropic)</div>
+        </div>
+        <div style="margin-top:16px;font-size:11px;color:var(--text3)">v1.0 &nbsp;·&nbsp; 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="export-card-wrap">
+    <div id="export-card-el" class="export-card"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="" alt="">
+  </div>
+  <div class="toast" id="toast"><i class="ti ti-check" id="toast-icon"></i><span id="toast-msg"></span></div>
+
+  <script>
+    const API_KEY = "sk-124e6f64e04a4ce6aed1150fd6c8bc21";
+
+    // ══════════════════════════════════════
+    // DATA
+    // ══════════════════════════════════════
+    let questions = [], folders = [], notebooks = [];
+    let subjects = ['数学', '语文', '英语', '物理', '化学', '生物', '历史', '地理', '政治'];
+    let customTags = [], allCauses = ['粗心大意', '知识掌grasp不牢', '计算能力有缺陷', '理解能力有差距', '审题不仔细', '思路混乱'];
+    // init allCauses properly
+    allCauses = ['粗心大意', '知识掌握不牢', '计算能力有缺陷', '理解能力有差距', '审题不仔细', '思路混乱'];
+    let nbSortPrefs = {}; // {nbId: 'date'|'main'|'cause'}
+    const DEF_TAGS = ['综合应用', '概念理解', '计算', '推理', '分析', '记忆'];
+    const TAGS_BY_SUBJ = {
+      '数学': ['方程与不等式', '函数', '三角函数', '数列', '向量', '概率统计', '立体几何', '解析几何', '集合', '导数', '积分', '复数', '排列组合'],
+      '语文': ['现代文阅读', '古诗文阅读', '文言文', '作文', '语言文字应用', '名句默写', '修辞手法', '文学常识'],
+      '英语': ['阅读理解', '完形填空', '语法填空', '写作', '词汇', '时态', '从句', '非谓语动词', '翻译'],
+      '物理': ['力学', '运动学', '动量定理', '万有引力', '电场', '磁场', '电磁感应', '光学', '热力学', '电路'],
+      '化学': ['氧化还原', '离子方程式', '有机化学', '化学平衡', '电化学', '酸碱盐', '元素周期表', '热化学'],
+      '生物': ['细胞生物学', '遗传变异', '进化', '生态', '生命活动调节', '光合作用', '酶与代谢', '免疫'],
+      '历史': ['先秦史', '秦汉', '唐宋', '明清', '近代史', '现代史', '世界古代史', '世界近代史', '世界现代史'],
+      '地理': ['自然地理', '人文地理', '区域地理', '气候类型', '农业', '工业', '城市化', '环境问题'],
+      '政治': ['马克思主义', '辩证唯物主义', '历史唯物主义', '政治制度', '经济学原理', '中国特色社会主义'],
+    };
+    const TIPS = {
+      '粗心大意': '建议放慢速度，养成检查习惯，重点核对关键步骤。',
+      '知识掌握不牢': '建议回归教材，系统梳理知识点，配合基础练习。',
+      '计算能力有缺陷': '建议每天定时计算训练，提升速度与准确率。',
+      '理解能力有差距': '建议多读题目分析，用自己的话复述题意。',
+      '审题不仔细': '建议读题时划关键词，厘清条件后再动笔。',
+      '思路混乱': '建议学习解题框架，动笔前先列思路大纲。',
+    };
+
+    const formState = {
+      d: { selSubject: null, selMain: null, selSubs: [], causes: {}, activeCauses: new Set(), imgs: { dq: null, da: null }, selQType: null },
+      m: { selSubject: null, selMain: null, selSubs: [], causes: {}, activeCauses: new Set(), imgs: { mq: null, ma: null }, selQType: null },
+    };
+    let currentNbId = null, currentQId = null, currentMode = { d: 'review', m: 'review' }, qViewedAt = { d: null, m: null }, reviewedQ = { d: false, m: false };
+    let editingQId = { d: null, m: null }; // 正在编辑的题目 id（null 表示新建模式）
+    let _editNav = false; // editQ 触发导航时置 true，避免 dShow/mShow 误重置编辑态
+    let currentExam = [], examScores = {}, _delCb = null, _tt = null, activeImgKey = null, selNbIcon = '📘', movingNbId = null, currentTagTab = 'subject';
+
+    function loadData() {
+      const tryParse = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || def; } catch (e) { return def; } };
+      questions = tryParse('wq_q', []);
+      folders = tryParse('wq_f', []);
+      notebooks = tryParse('wq_nb', []);
+      subjects = tryParse('wq_subjects', subjects);
+      customTags = tryParse('wq_ctags', []);
+      allCauses = tryParse('wq_causes', allCauses);
+      nbSortPrefs = tryParse('wq_sort', {});
+      if (!notebooks.length) { notebooks = [{ id: 'default', name: '默认错题本', icon: '📘', folderId: null }]; saveNb(); }
+    }
+    const saveQData = () => localStorage.setItem('wq_q', JSON.stringify(questions));
+    const saveF = () => localStorage.setItem('wq_f', JSON.stringify(folders));
+    const saveNb = () => localStorage.setItem('wq_nb', JSON.stringify(notebooks));
+    const saveSubs = () => localStorage.setItem('wq_subjects', JSON.stringify(subjects));
+    const saveCTags = () => localStorage.setItem('wq_ctags', JSON.stringify(customTags));
+    const saveCauses = () => localStorage.setItem('wq_causes', JSON.stringify(allCauses));
+    const saveNbSort = () => localStorage.setItem('wq_sort', JSON.stringify(nbSortPrefs));
+    const escQ = s => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+    // ══════════════════════════════════════
+    // VIEW
+    // ══════════════════════════════════════
+    function setView(v) {
+      document.getElementById('vb-desktop').classList.toggle('active', v === 'desktop');
+      document.getElementById('vb-mobile').classList.toggle('active', v === 'mobile');
+      document.getElementById('app-desktop').style.display = v === 'desktop' ? 'flex' : 'none';
+      document.getElementById('app-mobile-wrap').style.display = v === 'mobile' ? 'flex' : 'none';
+    }
+
+    // ══════════════════════════════════════
+    // DESKTOP NAV
+    // ══════════════════════════════════════
+    function dShow(id) {
+      // 手动离开/进入录入页（非编辑触发）时，若处于编辑态则取消编辑
+      if (!_editNav && editingQId.d != null) { editingQId.d = null; resetSaveBtn('d'); clearForm('d'); }
+      document.querySelectorAll('#app-desktop .page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#app-desktop .nav-item,.notebook-nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('d-page-' + id)?.classList.add('active');
+      document.querySelectorAll('#app-desktop .nav-item,.notebook-nav-item').forEach(n => {
+        if (n.getAttribute('onclick') === "dShow('" + id + "')") n.classList.add('active');
+      });
+      if (id === 'analysis') renderAnalysis('d');
+      if (id === 'weak') renderWeak('d');
+      if (id === 'doexam') renderDoExam('d');
+      if (id === 'practice') {
+        document.getElementById('d-prac-list').innerHTML = `<div class="empty"><i class="ti ti-player-play"></i><p>设置参数后点击开始练习</p></div>`;
+        populateSubjectSelects();
+      }
+      if (id === 'bank') { if (!currentNbId) { dBankOverview(); } renderDSidebar(); }
+      if (id === 'tagsettings') { setTagTab('subject'); }
+      if (id === 'exam') { populateExamSelects('d'); }
+      if (id === 'dataio') { initDataIO('d'); }
+    }
+
+    // ══════════════════════════════════════
+    // SIDEBAR
+    // ══════════════════════════════════════
+    function renderDSidebar() {
+      // 侧边栏不再展开错题本树，只更新录入页的下拉选项
+      const nbOpts = '<option value="">选择错题本</option>' + notebooks.map(n => `<option value="${n.id}">${n.icon} ${n.name}</option>`).join('');
+      document.getElementById('d-notebook').innerHTML = nbOpts;
+      document.getElementById('m-notebook').innerHTML = nbOpts;
+    }
+
+    // ══════════════════════════════════════
+    // BANK OVERVIEW
+    // ══════════════════════════════════════
+    function dBankOverview() {
+      currentNbId = null;
+      document.getElementById('d-bank-title').textContent = '错题合辑';
+      document.getElementById('d-bank-sub').textContent = '管理你的错题本与文件夹';
+      document.getElementById('d-bank-overview').style.display = '';
+      document.getElementById('d-bank-qlist').style.display = 'none';
+      document.getElementById('d-q-view').style.display = 'none';
+      const el = document.getElementById('d-bank-overview');
+      let html = '';
+      folders.forEach(f => {
+        const nbs = notebooks.filter(n => n.folderId === f.id);
+        html += `<div class="folder-section"><div class="folder-section-head" onclick="this.classList.toggle('collapsed');document.getElementById('fsc-${f.id}').classList.toggle('collapsed')">
+      <i class="ti ti-folder" style="font-size:18px;color:var(--amber-400)"></i>
+      <span class="folder-section-title">${f.name}</span><i class="ti ti-chevron-down folder-chevron"></i>
+      <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openNbModal('${f.id}')"><i class="ti ti-plus"></i></button>
+      <button class="btn btn-ghost btn-xs" style="color:var(--red-400)" onclick="event.stopPropagation();askDel('folder','${f.id}')"><i class="ti ti-trash"></i></button>
+    </div>
+    <div class="folder-contents" id="fsc-${f.id}">
+      ${nbs.length ? `<div class="notebook-grid">${nbs.map(nb => nbCardHtml(nb)).join('')}</div>` : '<p style="font-size:12px;color:var(--text3);padding:0 4px 12px">暂无错题本</p>'}
+    </div></div>`;
+      });
+      const root = notebooks.filter(n => !n.folderId);
+      if (root.length) html += `<div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:10px">未分类错题本</div><div class="notebook-grid">${root.map(nb => nbCardHtml(nb)).join('')}</div>`;
+      el.innerHTML = html || `<div class="empty"><i class="ti ti-books"></i><p>还没有错题本</p></div>`;
+    }
+    function nbCardHtml(nb) {
+      const c = questions.filter(q => q.notebookId === nb.id).length;
+      return `<div class="nb-card" onclick="dOpenNb('${nb.id}')">
+    <span class="nb-card-icon">${nb.icon || '📘'}</span>
+    <div class="nb-card-name">${nb.name}</div>
+    <div class="nb-card-count">${c} 道题</div>
+    <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMoveNb('${nb.id}')"><i class="ti ti-arrows-move"></i>移动</button>
+      <button class="btn btn-ghost btn-xs" style="color:var(--red-400)" onclick="event.stopPropagation();askDel('nb','${nb.id}')"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>`;
+    }
+
+    function dOpenNb(nbId) {
+      currentNbId = nbId;
+      const nb = notebooks.find(n => n.id === nbId);
+      if (!nb) return;
+      // activate the bank page without triggering dBankOverview
+      document.querySelectorAll('#app-desktop .page').forEach(p => p.classList.remove('active'));
+      document.getElementById('d-page-bank').classList.add('active');
+      document.querySelectorAll('#app-desktop .nav-item,.notebook-nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('d-bank-title').textContent = nb.icon + ' ' + nb.name;
+      document.getElementById('d-bank-sub').textContent = '';
+      document.getElementById('d-bank-overview').style.display = 'none';
+      document.getElementById('d-bank-qlist').style.display = '';
+      document.getElementById('d-q-view').style.display = 'none';
+      renderDeskQList('');
+      renderDSidebar();
+    }
+    function dBankBack() {
+      document.getElementById('d-bank-overview').style.display = '';
+      document.getElementById('d-bank-qlist').style.display = 'none';
+      document.getElementById('d-q-view').style.display = 'none';
+      currentNbId = null; renderDSidebar(); dBankOverview();
+    }
+
+    function getSortedQList(nbId, filter) {
+      const list0 = questions.filter(q => q.notebookId === nbId);
+      const sort = nbSortPrefs[nbId] || 'date';
+      const filtered = filter ? list0.filter(q => q.subject === filter) : list0;
+      return filtered.slice().sort((a, b) => {
+        if (sort === 'main') {
+          const am = a.mainTag || ''; const bm = b.mainTag || '';
+          const cmp = am.localeCompare(bm, 'zh-CN');
+          return cmp !== 0 ? cmp : (b.id - a.id);
+        } else if (sort === 'cause') {
+          // primary cause = highest % cause key
+          const topCause = q => { const e = Object.entries(q.causes || {}).sort((x, y) => y[1] - x[1]); return e.length ? e[0][0] : ''; };
+          const ac = topCause(a); const bc = topCause(b);
+          const cmp = ac.localeCompare(bc, 'zh-CN');
+          return cmp !== 0 ? cmp : (b.id - a.id);
+        } else { // date: newest first (id is timestamp)
+          return b.id - a.id;
+        }
+      });
+    }
+    function setNbSort(s) {
+      if (!currentNbId) return;
+      nbSortPrefs[currentNbId] = s;
+      saveNbSort();
+      ['date', 'main', 'cause'].forEach(k => {
+        const btn = document.getElementById('dsb-' + k);
+        if (btn) btn.classList.toggle('active', k === s);
+      });
+      renderDeskQList(window._dBankFilter || '');
+    }
+    function renderDeskQList(filter) {
+      window._dBankFilter = filter;
+      const list0 = questions.filter(q => q.notebookId === currentNbId);
+      const subs = ['', ...new Set(list0.map(q => q.subject).filter(Boolean))];
+      document.getElementById('d-bank-filters').innerHTML = subs.map(s => `<button class="filter-btn ${filter === s ? 'active' : ''}" onclick="renderDeskQList('${escQ(s)}')">${s || '全部'}</button>`).join('');
+      // update sort buttons
+      const sort = nbSortPrefs[currentNbId] || 'date';
+      ['date', 'main', 'cause'].forEach(k => { const btn = document.getElementById('dsb-' + k); if (btn) btn.classList.toggle('active', k === sort); });
+      const list = getSortedQList(currentNbId, filter);
+      document.getElementById('d-bank-list').innerHTML = list.length ? list.map(q => qListItemHtml(q, 'd')).join('') : `<div class="empty"><i class="ti ti-books"></i><p>暂无题目</p></div>`;
+    }
+
+    // ══════════════════════════════════════
+    // QUESTION LIST ITEM
+    // ══════════════════════════════════════
+    function qListItemHtml(q, p) {
+      const hasQI = q.qImg && q.qImg.length > 10;
+      const tagHtml = (q.subTags || []).slice(0, 4).map(t => `<span class="tag display-only" style="font-size:11px;padding:2px 8px">${t}</span>`).join('');
+      const mainTagHtml = q.mainTag ? `<span class="tag display-only selected" style="font-size:11px;padding:2px 8px">${q.mainTag}</span>` : '';
+      const qTypeHtml = q.qType ? `<span class="qtype-badge">${q.qType}</span>` : '';
+      const retryCount = q.retryCount || 0;
+      const correctCount = q.correctCount || 0;
+      const rate = retryCount > 0 ? Math.round(correctCount / retryCount * 100) : null;
+      const rateHtml = rate !== null ? `<span style="font-size:11px;color:${rate >= 80 ? 'var(--teal-600)' : rate >= 60 ? 'var(--amber-600)' : 'var(--coral-600)'}">正确率${rate}%</span>` : '';
+      return `<div class="q-item" onclick="openQView('${p}','${q.id}')">
+    <div class="q-meta">
+      ${q.subject ? `<span class="sbadge">${q.subject}</span>` : ''}
+      ${qTypeHtml}
+      ${q.level ? `<span style="font-size:11px;color:var(--text3)">${{ primary: '小学', junior: '初中', senior: '高中', college: '大学' }[q.level] || q.level}</span>` : ''}
+      <span style="font-size:11px;color:var(--text3)">${q.date || ''}</span>
+      ${hasQI ? `<img src="${q.qImg}" class="q-img-thumb" onclick="event.stopPropagation();openLB(this.src)">` : ''}
+    </div>
+    <div class="q-text-preview">${q.question || '（见图）'}</div>
+    <div class="q-footer">
+      ${mainTagHtml}${tagHtml}
+      <span class="retry-badge" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <span><i class="ti ti-repeat" style="font-size:12px"></i> ${retryCount}次</span>
+        ${rateHtml}
+      </span>
+    </div>
+  </div>`;
+    }
+
+    // ══════════════════════════════════════
+    // SINGLE QUESTION VIEW
+    // ══════════════════════════════════════
+    function openQView(p, qId) {
+      currentQId = String(qId);
+      reviewedQ[p] = false;
+      qViewedAt[p] = Date.now();
+      if (p === 'd') {
+        document.getElementById('d-bank-qlist').style.display = 'none';
+        document.getElementById('d-q-view').style.display = '';
+        document.getElementById('d-retry-count').textContent = getQ().retryCount || 0;
+        setMode('d', 'redo');
+      } else {
+        mShow('qview');
+        document.getElementById('m-retry-count').textContent = getQ().retryCount || 0;
+        setMode('m', 'redo');
+      }
+    }
+    function getQ() { return questions.find(q => String(q.id) === currentQId) || {}; }
+    function dQViewBack() {
+      autoAddRetry('d');
+      document.getElementById('d-bank-qlist').style.display = '';
+      document.getElementById('d-q-view').style.display = 'none';
+      renderDeskQList('');
+    }
+
+    function setMode(p, mode) {
+      currentMode[p] = mode;
+      if (mode === 'review') reviewedQ[p] = true;
+      document.getElementById(p + '-mode-redo').classList.toggle('active', mode === 'redo');
+      document.getElementById(p + '-mode-review').classList.toggle('active', mode === 'review');
+      renderQView(p);
+    }
+
+    function renderQView(p) {
+      const q = getQ();
+      if (!q.id) return;
+      const hasQI = q.qImg && q.qImg.length > 10;
+      const hasAI = q.aImg && q.aImg.length > 10;
+      const mode = currentMode[p];
+      const el = document.getElementById(p + '-q-view-content');
+      const tagHtml = [...(q.mainTag ? [`<span class="tag display-only selected" style="font-size:12px">${q.mainTag}</span>`] : []), ...(q.subTags || []).map(t => `<span class="tag display-only" style="font-size:12px">${t}</span>`)].join('');
+      const retryCount = q.retryCount || 0;
+      const correctCount = q.correctCount || 0;
+      const rate = retryCount > 0 ? Math.round(correctCount / retryCount * 100) : null;
+
+      let html = `<div class="q-view-card">
+    ${q.subject ? `<div style="margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="sbadge">${q.subject}</span>${q.qType ? `<span class="qtype-badge">${q.qType}</span>` : ''} ${q.level ? `<span style="font-size:11px;color:var(--text3)">${{ primary: '小学', junior: '初中', senior: '高中', college: '大学' }[q.level] || q.level}</span>` : ''}</div>` : ''}
+    <div class="q-view-text">${q.question || '（见图）'}</div>
+    ${hasQI ? `<img src="${q.qImg}" class="q-view-img" onclick="openLB(this.src)">` : ''}
+  </div>`;
+
+      if (mode === 'redo') {
+        html += `<div style="margin-bottom:14px">
+      <button class="btn btn-outline" onclick="toggleRedoAns('${p}')"><i class="ti ti-eye"></i>对答案</button>
+    </div>
+    <div id="${p}-redo-ans" style="display:none">
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px">
+        <div style="font-size:13px;color:var(--text2);margin-bottom:10px;font-weight:500">思考一下，这次做对了吗？</div>
+        <div style="display:flex;gap:10px">
+          <button class="score-btn score-correct" id="${p}-qv-correct" onclick="onMarkCorrect('${p}')" style="padding:8px 20px;font-size:14px">✓ 做对了</button>
+          <button class="score-btn score-wrong" id="${p}-qv-wrong" onclick="onMarkWrong('${p}')" style="padding:8px 20px;font-size:14px">✗ 做错了</button>
+        </div>
+        ${rate !== null ? `<div style="margin-top:10px;font-size:12px;color:var(--text3)">累计重做 ${retryCount} 次 · 正确率 <span style="font-weight:600;color:${rate >= 80 ? 'var(--teal-600)' : rate >= 60 ? 'var(--amber-600)' : 'var(--coral-600)'}">${rate}%</span></div>` : ''}
+      </div>
+      <div id="${p}-socratic-area" style="display:none"></div>
+      <div id="${p}-answer-area" style="display:none">
+        <div class="review-section">
+          <div class="review-label">参考答案</div>
+          <div class="review-answer">${q.answer || '（见图）'}</div>
+          ${hasAI ? `<img src="${q.aImg}" class="q-view-img" onclick="openLB(this.src)">` : ''}
+        </div>
+      </div>
+    </div>`;
+      } else {
+        // review mode
+        html += `<div class="review-section">
+      <div class="review-label">参考答案</div>
+      <div class="review-answer">${q.answer || '（见图）'}</div>
+      ${hasAI ? `<img src="${q.aImg}" class="q-view-img" onclick="openLB(this.src)">` : ''}
+    </div>`;
+        if (tagHtml) html += `<div class="card"><div class="card-title" style="margin-bottom:8px"><i class="ti ti-tags"></i>知识点</div><div class="tag-grid">${tagHtml}</div></div>`;
+        if (q.causes && Object.keys(q.causes).length) {
+          const total = Object.values(q.causes).reduce((a, b) => a + b, 0);
+          const bars = Object.entries(q.causes).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div class="analysis-row"><span class="analysis-label">${c}</span><div class="analysis-bar-wrap"><div class="analysis-bar" style="width:${total ? Math.round(v / total * 100) : 0}%;background:var(--amber-400)"></div></div><span class="analysis-pct">${v}%</span></div>`).join('');
+          html += `<div class="card"><div class="card-title" style="margin-bottom:8px"><i class="ti ti-mood-confused"></i>错因量表</div>${bars}</div>`;
+        }
+        if (q.note || q.reflection) {
+          html += `<div class="card">`;
+          if (q.note) html += `<div style="margin-bottom:8px"><div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:3px">重难点</div><div style="font-size:13px;color:var(--text)">${q.note}</div></div>`;
+          if (q.reflection) html += `<div><div style="font-size:11px;font-weight:600;color:var(--amber-600);margin-bottom:3px">感想</div><div style="font-size:13px;color:var(--text);line-height:1.6">${q.reflection}</div></div>`;
+          html += `</div>`;
+        }
+        if (rate !== null) html += `<div style="font-size:13px;color:var(--text2);padding:10px 0">累计重做 <strong>${retryCount}</strong> 次 · 重做正确率 <strong style="color:${rate >= 80 ? 'var(--teal-600)' : rate >= 60 ? 'var(--amber-600)' : 'var(--coral-600)'}">${rate}%</strong></div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function toggleRedoAns(p) {
+      const el = document.getElementById(p + '-redo-ans');
+      if (!el) return;
+      const showing = el.style.display !== 'none';
+      el.style.display = showing ? 'none' : 'block';
+      if (!showing) reviewedQ[p] = true; // opened answer
+    }
+
+    function markQView(p, result) {
+      const q = questions.find(q => String(q.id) === currentQId);
+      if (!q) return;
+      q.retryCount = (q.retryCount || 0) + 1;
+      if (result === 'correct') q.correctCount = (q.correctCount || 0) + 1;
+      // 保证正确次数不超过重做次数
+      if ((q.correctCount || 0) > (q.retryCount || 0)) q.correctCount = q.retryCount;
+      // 更新只读计数显示
+      const rcEl = document.getElementById(p + '-retry-count');
+      if (rcEl) rcEl.textContent = q.retryCount;
+      saveQData();
+      reviewedQ[p] = false;
+      // 刷新视图（含正确率）
+      renderQView(p);
+      // 保持答案展开
+      const ans = document.getElementById(p + '-redo-ans');
+      if (ans) ans.style.display = 'block';
+      // 恢复按钮选中状态
+      const cBtn = document.getElementById(p + '-qv-correct');
+      const wBtn = document.getElementById(p + '-qv-wrong');
+      if (cBtn) cBtn.classList.toggle('chosen', result === 'correct');
+      if (wBtn) wBtn.classList.toggle('chosen', result === 'wrong');
+      toast(result === 'correct' ? '✓ 记录：做对了' : '✗ 记录：做错了');
+    }
+
+    function autoAddRetry(p) {
+      // 不再自动计次：只有学生明确点击"做对了"或"做错了"才算一次重做
+      reviewedQ[p] = false;
+    }
+    function adjustRetry(p, delta) {
+      const q = questions.find(q => String(q.id) === currentQId); if (!q) return;
+      if (delta > 0) {
+        // 加次数时需要问做对还是做错，避免默认计为做错
+        showRetryPicker(p, q);
+      } else {
+        q.retryCount = Math.max(0, (q.retryCount || 0) - 1);
+        if ((q.correctCount || 0) > q.retryCount) q.correctCount = q.retryCount;
+        const rcEl = document.getElementById(p + '-retry-count'); if (rcEl) rcEl.textContent = q.retryCount;
+        saveQData(); renderQView(p);
+      }
+    }
+    function showRetryPicker(p, q) {
+      // Remove existing picker if any
+      document.getElementById('retry-picker-overlay')?.remove();
+      const overlay = document.createElement('div');
+      overlay.id = 'retry-picker-overlay';
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:9998;display:flex;align-items:center;justify-content:center';
+      overlay.innerHTML = `
+    <div style="background:#fff;border-radius:12px;padding:22px 24px;min-width:260px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.18)">
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">手动添加一次重做记录</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:16px">这次做对了还是做错了？</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="score-btn score-correct" style="padding:8px 20px;font-size:14px" onclick="confirmRetry('${p}',true)">✓ 做对了</button>
+        <button class="score-btn score-wrong" style="padding:8px 20px;font-size:14px" onclick="confirmRetry('${p}',false)">✗ 做错了</button>
+      </div>
+      <button onclick="document.getElementById('retry-picker-overlay').remove()" style="margin-top:12px;font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer">取消</button>
+    </div>`;
+      document.body.appendChild(overlay);
+    }
+    function confirmRetry(p, correct) {
+      document.getElementById('retry-picker-overlay')?.remove();
+      const q = questions.find(q => String(q.id) === currentQId); if (!q) return;
+      q.retryCount = (q.retryCount || 0) + 1;
+      if (correct) q.correctCount = (q.correctCount || 0) + 1;
+      const rcEl = document.getElementById(p + '-retry-count'); if (rcEl) rcEl.textContent = q.retryCount;
+      saveQData(); renderQView(p);
+    }
+    function askDelCurrentQ(p) {
+      const id = currentQId; if (!id) return;
+      askDel('q', id);
+      // Override del callback to also navigate back
+      const orig = _delCb;
+      _delCb = () => { orig && orig(); if (p === 'd') { dQViewBack(); } else { currentQId = null; mShow('bank'); renderMBank(); } };
+    }
+
+    // ══════════════════════════════════════
+    // MOBILE NAV
+    // ══════════════════════════════════════
+    const mPages = ['add', 'bank', 'analysis', 'more', 'doexam', 'qview', 'tagsettings', 'dataio'];
+    function mShow(id) {
+      if (!_editNav && editingQId.m != null) { editingQId.m = null; resetSaveBtn('m'); clearForm('m'); }
+      mPages.forEach(p => { const el = document.getElementById('m-page-' + p); if (el) el.style.display = p === id ? 'block' : 'none'; });
+      document.querySelectorAll('.m-nav-item').forEach((n, i) => { n.classList.toggle('active', ['add', 'bank', 'analysis', 'more'][i] === id); });
+      const titles = { add: '录入错题', bank: '错题合辑', analysis: '错因分析', more: '更多功能', doexam: '答题', qview: '题目详情', tagsettings: '标签设置', dataio: '数据管理' };
+      document.getElementById('m-title').textContent = titles[id] || '';
+      const backPages = ['qview', 'doexam', 'tagsettings', 'dataio'];
+      document.getElementById('m-back').style.display = backPages.includes(id) ? 'block' : 'none';
+      if (id === 'bank') renderMBank();
+      if (id === 'analysis') renderAnalysis('m');
+      if (id === 'more') { renderWeak('m'); populateExamSelects('m'); }
+      if (id === 'doexam') renderDoExam('m');
+      if (id === 'qview') renderQView('m');
+      if (id === 'dataio') initDataIO('m');
+      document.getElementById('m-body').scrollTop = 0;
+    }
+    function mBack() {
+      if (document.getElementById('m-page-qview').style.display !== 'none') {
+        autoAddRetry('m');
+        currentQId = null;
+        mShow('bank');
+        renderMBank();
+      } else if (document.getElementById('m-page-tagsettings').style.display !== 'none') {
+        mShow('more');
+      } else if (document.getElementById('m-page-doexam').style.display !== 'none') {
+        mShow('more');
+      } else if (document.getElementById('m-page-dataio').style.display !== 'none') {
+        mShow('more');
+      } else {
+        mShow('more');
+      }
+    }
+    function mShowTagSettings(tab) {
+      mShow('tagsettings');
+      document.getElementById('m-title').textContent = { subject: '学科标签', knowledge: '知识点标签', cause: '错因标签' }[tab] || '标签设置';
+      renderMTagSettings(tab);
+    }
+    function renderMTagSettings(tab) {
+      const el = document.getElementById('m-tag-settings-content'); if (!el) return;
+      if (tab === 'subject') {
+        el.innerHTML = `<div class="card"><div class="card-title"><i class="ti ti-book"></i>学科标签</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="mts-input" placeholder="新学科名称…"><button class="btn btn-primary btn-sm" onclick="mtsAdd('subject')"><i class="ti ti-plus"></i>添加</button></div>
+      ${subjects.map(s => `<div class="tag-setting-item"><span class="tag-setting-name">${s}</span><button class="btn btn-danger btn-xs" onclick="tsDel('subject','${escQ(s)}');renderMTagSettings('subject')"><i class="ti ti-trash"></i>删除</button></div>`).join('')}
+    </div>`;
+      } else if (tab === 'knowledge') {
+        el.innerHTML = `<div class="card"><div class="card-title"><i class="ti ti-tags"></i>自定义知识点</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="mts-input" placeholder="新知识点名称…"><button class="btn btn-primary btn-sm" onclick="mtsAdd('knowledge')"><i class="ti ti-plus"></i>添加</button></div>
+      ${customTags.length ? customTags.map(t => `<div class="tag-setting-item"><span class="tag-setting-name">${t}</span><button class="btn btn-danger btn-xs" onclick="tsDel('knowledge','${escQ(t)}');renderMTagSettings('knowledge')"><i class="ti ti-trash"></i>删除</button></div>`).join('') : '<p style="font-size:13px;color:var(--text3)">暂无自定义知识点</p>'}
+    </div>`;
+      } else {
+        el.innerHTML = `<div class="card"><div class="card-title"><i class="ti ti-mood-confused"></i>错因标签</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="mts-input" placeholder="新错因名称…"><button class="btn btn-primary btn-sm" onclick="mtsAdd('cause')"><i class="ti ti-plus"></i>添加</button></div>
+      ${allCauses.map(c => `<div class="tag-setting-item"><span class="tag-setting-name">${c}</span><button class="btn btn-danger btn-xs" onclick="tsDel('cause','${escQ(c)}');renderMTagSettings('cause')"><i class="ti ti-trash"></i>删除</button></div>`).join('')}
+    </div>`;
+      }
+    }
+    function mtsAdd(type) {
+      const v = document.getElementById('mts-input')?.value.trim(); if (!v) return;
+      if (type === 'subject' && !subjects.includes(v)) { subjects.push(v); saveSubs(); renderSubjectTags('d'); renderSubjectTags('m'); populateSubjectSelects(); }
+      else if (type === 'knowledge' && !customTags.includes(v)) { customTags.push(v); saveCTags();['d', 'm'].forEach(p => renderTags(p, formState[p].selSubject)); }
+      else if (type === 'cause' && !allCauses.includes(v)) { allCauses.push(v); saveCauses(); renderCauseChips('d'); renderCauseChips('m'); }
+      renderTagSettings(); renderMTagSettings(type); toast('已添加');
+    }
+
+    // ══════════════════════════════════════
+    // MOBILE BANK
+    // ══════════════════════════════════════
+    function renderMBank() {
+      const el = document.getElementById('m-bank-content');
+      if (currentNbId) {
+        const nb = notebooks.find(n => n.id === currentNbId);
+        document.getElementById('m-title').textContent = nb ? nb.icon + ' ' + nb.name : '错题本';
+        document.getElementById('m-back').style.display = 'block';
+        document.getElementById('m-back').onclick = () => { currentNbId = null; document.getElementById('m-back').onclick = () => mBack(); renderMBank(); };
+        let list0 = questions.filter(q => q.notebookId === currentNbId);
+        if (!window._mBankFilter) window._mBankFilter = '';
+        const subs = ['', ...new Set(list0.map(q => q.subject).filter(Boolean))];
+        const filterBar = subs.map(s => `<button class="filter-btn ${window._mBankFilter === s ? 'active' : ''}" onclick="window._mBankFilter='${escQ(s)}';renderMBank()">${s || '全部'}</button>`).join('');
+        const sort = nbSortPrefs[currentNbId] || 'date';
+        const sortBar = `<div class="sort-bar" style="margin-bottom:8px">
+      <span style="font-size:10px;color:var(--text3)">排序：</span>
+      <button class="sort-btn ${sort === 'date' ? 'active' : ''}" onclick="setMNbSort('date')"><i class="ti ti-clock"></i>时间</button>
+      <button class="sort-btn ${sort === 'main' ? 'active' : ''}" onclick="setMNbSort('main')"><i class="ti ti-tag"></i>主属性</button>
+      <button class="sort-btn ${sort === 'cause' ? 'active' : ''}" onclick="setMNbSort('cause')"><i class="ti ti-mood-confused"></i>错因</button>
+    </div>`;
+        const filtered = getSortedQList(currentNbId, window._mBankFilter);
+        el.innerHTML = `<div class="filter-bar" style="margin-bottom:6px">${filterBar}</div>${sortBar}`
+          + (filtered.length ? filtered.map(q => qListItemHtml(q, 'm')).join('') : `<div class="empty"><i class="ti ti-pencil-plus"></i><p>暂无题目</p></div>`);
+        return;
+      }
+      window._mBankFilter = '';
+      document.getElementById('m-title').textContent = '错题合辑';
+      document.getElementById('m-back').style.display = 'none';
+      let html = `<div style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="openModal('mo-folder')"><i class="ti ti-folder-plus"></i>新建文件夹</button>
+    <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center" onclick="openNbModal(null)"><i class="ti ti-plus"></i>新建错题本</button>
+  </div>`;
+      folders.forEach(f => {
+        const nbs = notebooks.filter(n => n.folderId === f.id);
+        html += `<div><div class="m-folder-head"><i class="ti ti-folder" style="font-size:18px;color:var(--amber-400)"></i><span class="m-folder-name">${f.name}</span>
+      <button class="btn btn-ghost btn-xs" style="color:var(--red-400)" onclick="askDel('folder','${f.id}')"><i class="ti ti-trash"></i></button>
+    </div>${nbs.map(nb => mNbHtml(nb)).join('')}</div>`;
+      });
+      const root = notebooks.filter(n => !n.folderId);
+      if (root.length) html += `<div style="font-size:12px;font-weight:500;color:var(--text3);margin:10px 0 6px">未分类</div>${root.map(nb => mNbHtml(nb)).join('')}`;
+      if (!folders.length && !notebooks.length) html += `<div class="empty"><i class="ti ti-books"></i><p>还没有错题本</p></div>`;
+      el.innerHTML = html;
+    }
+    function setMNbSort(s) {
+      if (!currentNbId) return;
+      nbSortPrefs[currentNbId] = s;
+      saveNbSort();
+      renderMBank();
+    }
+    function mNbHtml(nb) {
+      const c = questions.filter(q => q.notebookId === nb.id).length;
+      return `<div class="m-nb-item" onclick="currentNbId='${nb.id}';renderMBank()">
+    <span class="m-nb-icon">${nb.icon || '📘'}</span>
+    <span class="m-nb-name">${nb.name}</span>
+    <span class="m-nb-count">${c}题</span>
+    <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMoveNb('${nb.id}')"><i class="ti ti-arrows-move"></i></button>
+    <i class="ti ti-chevron-right" style="color:var(--text3)"></i>
+  </div>`;
+    }
+
+    // ══════════════════════════════════════
+    // SUBJECT TAGS
+    // ══════════════════════════════════════
+    function renderSubjectTags(p) {
+      const fs = formState[p];
+      const el = document.getElementById(p + '-subject-tags');
+      el.innerHTML = subjects.map(s => `<span class="tag ${fs.selSubject === s ? 'selected' : ''}" onclick="selSubject('${p}','${escQ(s)}')">${s}</span>`).join('');
+    }
+    function selSubject(p, s) {
+      formState[p].selSubject = formState[p].selSubject === s ? null : s;
+      renderSubjectTags(p);
+      renderTags(p, formState[p].selSubject);
+    }
+    function populateSubjectSelects() {
+      const opts = '<option value="">全部</option>' + subjects.map(s => `<option value="${escQ(s)}">${s}</option>`).join('');
+      ['d-prac-subj', 'm-prac-subj'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+    }
+    function populateExamSelects(p) {
+      const opts = subjects.map(s => `<option value="${escQ(s)}">${s}</option>`).join('');
+      const sel = document.getElementById(p + '-exam-subj'); if (sel) sel.innerHTML = opts;
+      const causeOpts = allCauses.map(c => `<option value="${escQ(c)}">${c}</option>`).join('');
+      const csel = document.getElementById(p + '-exam-cause'); if (csel) csel.innerHTML = causeOpts;
+      populateManualNbSelect(p);
+    }
+
+    // ══════════════════════════════════════
+    // KNOWLEDGE TAGS
+    // ══════════════════════════════════════
+    function getTagList(subject) {
+      const preset = subject && TAGS_BY_SUBJ[subject] ? TAGS_BY_SUBJ[subject] : DEF_TAGS;
+      return [...preset, ...customTags];
+    }
+    function renderTags(p, subject) {
+      const fs = formState[p];
+      const allTags = getTagList(subject);
+      if (!allTags.includes(fs.selMain)) fs.selMain = null;
+      fs.selSubs = fs.selSubs.filter(t => allTags.includes(t) && t !== fs.selMain);
+      function renderZone(zone) {
+        const grid = document.getElementById(p + '-' + zone + '-tags');
+        if (!grid) return;
+        grid.innerHTML = allTags.map(t => {
+          const isCustom = customTags.includes(t);
+          const sel = zone === 'main' ? (fs.selMain === t) : (fs.selSubs.includes(t));
+          const isMainSelected = (zone === 'sub' && fs.selMain === t);
+          const clickFn = zone === 'main' ? `selMain('${p}','${escQ(t)}')` : `selSub('${p}','${escQ(t)}')`;
+          const disabledStyle = isMainSelected ? 'opacity:0.35;cursor:not-allowed;pointer-events:none;' : '';
+          const pill = `<span class="tag ${sel ? 'selected' : ''}" style="${isCustom ? 'border-radius:20px 0 0 20px;border-right:none;' : ''};${disabledStyle}" onclick="${clickFn}" title="${isMainSelected ? '已选为主属性' : ''}">${t}</span>`;
+          const delBtn = isCustom && !isMainSelected ? `<span onclick="delCustomTag('${escQ(t)}')" title="从标签库删除" style="display:inline-flex;align-items:center;padding:4px 8px 4px 6px;border:1px solid var(--border2);border-left:none;border-radius:0 20px 20px 0;cursor:pointer;font-size:11px;color:var(--red-400);background:${sel ? 'var(--amber-100)' : '#fff'};line-height:1">✕</span>` :
+            isCustom ? `<span style="display:inline-flex;align-items:center;padding:4px 8px 4px 6px;border:1px solid var(--border2);border-left:none;border-radius:0 20px 20px 0;font-size:11px;background:#fff;line-height:1;opacity:0.35">✕</span>` : '';
+          return isCustom ? `<span style="display:inline-flex;align-items:center">${pill}${delBtn}</span>` : pill;
+        }).join('');
+      }
+      renderZone('main'); renderZone('sub');
+    }
+    function selMain(p, tag) { const fs = formState[p]; fs.selMain = fs.selMain === tag ? null : tag; fs.selSubs = fs.selSubs.filter(t => t !== fs.selMain); renderTags(p, fs.selSubject); }
+    function selSub(p, tag) { const fs = formState[p]; if (fs.selMain === tag) return; fs.selSubs.includes(tag) ? fs.selSubs = fs.selSubs.filter(t => t !== tag) : fs.selSubs.push(tag); renderTags(p, fs.selSubject); }
+    function delCustomTag(tag) {
+      customTags = customTags.filter(t => t !== tag); saveCTags();
+      ['d', 'm'].forEach(p => { const fs = formState[p]; if (fs.selMain === tag) fs.selMain = null; fs.selSubs = fs.selSubs.filter(t => t !== tag); renderTags(p, fs.selSubject); });
+      renderTagSettings(); toast('标签"' + tag + '"已删除');
+    }
+    function addCustomTag(p) {
+      const inp = document.getElementById(p + '-custom-tag');
+      const v = inp.value.trim(); if (!v) return;
+      if (!customTags.includes(v)) { customTags.push(v); saveCTags(); }
+      inp.value = '';
+      ['d', 'm'].forEach(panel => renderTags(panel, formState[panel].selSubject));
+      toast('已添加知识点：' + v);
+    }
+
+    // ══════════════════════════════════════
+    // CAUSES
+    // ══════════════════════════════════════
+    function renderCauseChips(p) {
+      const fs = formState[p];
+      document.getElementById(p + '-cause-chips').innerHTML = allCauses.map(c => {
+        const on = fs.activeCauses.has(c);
+        return `<span class="tag ${on ? 'selected' : ''}" onclick="toggleCause('${p}','${escQ(c)}')">${c}</span>`;
+      }).join('');
+      renderCauseSliders(p);
+    }
+    function toggleCause(p, c) { const fs = formState[p]; fs.activeCauses.has(c) ? (fs.activeCauses.delete(c), delete fs.causes[c]) : fs.activeCauses.add(c); renderCauseChips(p); }
+    function renderCauseSliders(p) {
+      const fs = formState[p]; const active = [...fs.activeCauses];
+      const el = document.getElementById(p + '-cause-sliders');
+      if (!active.length) { el.innerHTML = '<p style="font-size:12px;color:var(--text3);margin-bottom:10px">勾选上方错因后调节占比</p>'; updateTotal(p); return; }
+      el.innerHTML = active.map((c, i) => {
+        const v = fs.causes[c] || 0;
+        return `<div class="cause-row-sl"><span class="cause-name-sl">${c}</span><div style="flex:1"><input type="range" min="0" max="100" step="5" value="${v}" data-p="${p}" data-idx="${i}" oninput="setCauseByIdx(this)"></div><span class="cause-pct-sl" id="csl-${p}-${i}">${v}%</span></div>`;
+      }).join('');
+      updateTotal(p);
+    }
+    function setCauseByIdx(input) {
+      const p = input.getAttribute('data-p');
+      const i = +input.getAttribute('data-idx');
+      const fs = formState[p];
+      const active = [...fs.activeCauses];
+      const c = active[i];
+      if (!c) return;
+      let v = +input.value;
+      const others = Object.entries(fs.causes).filter(([k]) => k !== c).reduce((a, [, b]) => a + b, 0);
+      v = Math.min(v, 100 - others);
+      input.value = v; // clamp slider back if needed
+      fs.causes[c] = v;
+      const pctEl = document.getElementById('csl-' + p + '-' + i);
+      if (pctEl) pctEl.textContent = v + '%';
+      updateTotal(p);
+    }
+    function setCause(p, c, v) { // kept for any legacy calls
+      const fs = formState[p];
+      const others = Object.entries(fs.causes).filter(([k]) => k !== c).reduce((a, [, b]) => a + b, 0);
+      v = Math.min(v, 100 - others); fs.causes[c] = v;
+      updateTotal(p);
+    }
+    function updateTotal(p) { const total = Object.values(formState[p].causes).reduce((a, b) => a + b, 0); const el = document.getElementById(p + '-cause-total'); el.textContent = total + '%'; el.style.color = total > 100 ? 'var(--red-400)' : 'var(--text2)'; }
+    function addCustomCause(p) { const inp = document.getElementById(p + '-custom-cause'); const v = inp.value.trim(); if (!v || allCauses.includes(v)) return; allCauses.push(v); saveCauses(); inp.value = ''; renderCauseChips('d'); renderCauseChips('m'); renderTagSettings(); toast('已添加错因：' + v); }
+
+    // ══════════════════════════════════════
+    // IMAGES
+    // ══════════════════════════════════════
+    function setAIK(key) { activeImgKey = key;['dq', 'da', 'mq', 'ma'].forEach(k => { const a = document.getElementById(k + '-area'); if (a) a.style.borderColor = k === key ? 'var(--accent)' : ''; }); }
+    function applyImgData(key, data) {
+      if (key === 'dq') formState.d.imgs.dq = data; else if (key === 'da') formState.d.imgs.da = data;
+      else if (key === 'mq') formState.m.imgs.mq = data; else if (key === 'ma') formState.m.imgs.ma = data;
+      const area = document.getElementById(key + '-area'); if (!area) return;
+      area.classList.add('has-img'); area.style.borderColor = '';
+      area.innerHTML = `<img src="${data}" class="img-preview" onclick="openLB(this.src)">`;
+      document.getElementById(key + '-rm').style.display = 'block';
+      const aib = document.getElementById(key + '-ai-btn-wrap');
+      if (aib && (key === 'dq' || key === 'mq')) aib.style.display = 'block';
+    }
+    function handleImg(key, input) { const file = input.files[0]; if (!file) return; const r = new FileReader(); r.onload = e => applyImgData(key, e.target.result); r.readAsDataURL(file); }
+    function removeImg(key) {
+      if (key === 'dq') formState.d.imgs.dq = null; else if (key === 'da') formState.d.imgs.da = null;
+      else if (key === 'mq') formState.m.imgs.mq = null; else if (key === 'ma') formState.m.imgs.ma = null;
+      if (activeImgKey === key) activeImgKey = null;
+      const area = document.getElementById(key + '-area'); area.classList.remove('has-img'); area.style.borderColor = '';
+      const mob = key.startsWith('m');
+      area.innerHTML = `<i class="ti ti-photo-up"></i><p>${mob ? '点击选择照片或相册' : '点击上传 / Ctrl+V 粘贴'}</p><input type="file" id="${key}-file" accept="image/*" style="display:none" onchange="handleImg('${key}',this)">`;
+      document.getElementById(key + '-rm').style.display = 'none';
+      const aib = document.getElementById(key + '-ai-btn-wrap');
+      if (aib) aib.style.display = 'none';
+    }
+    document.addEventListener('paste', function (e) {
+      const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+      let imgItem = null; for (let i = 0; i < items.length; i++) { if (items[i].type.startsWith('image/')) { imgItem = items[i]; break; } }
+      if (!imgItem) return;
+      let key = activeImgKey || ('app-desktop' && document.getElementById('app-desktop').style.display !== 'none' ? 'dq' : 'mq');
+      e.preventDefault();
+      const file = imgItem.getAsFile(); const r = new FileReader(); r.onload = ev => applyImgData(key, ev.target.result); r.readAsDataURL(file);
+      toast('图片已粘贴到' + (key.endsWith('q') ? '题目' : '答案') + '图片区');
+    });
+    function openLB(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('open'); }
+
+    // ══════════════════════════════════════
+    // SAVE / CLEAR
+    // ══════════════════════════════════════
+    function saveQ(p) {
+      const get = id => document.getElementById(id)?.value || '';
+      const fs = formState[p];
+      const subject = fs.selSubject || '';
+      const level = get(p + '-level');
+      const question = get(p + '-question').trim();
+      const answer = get(p + '-answer').trim();
+      const notebookId = get(p + '-notebook') || 'default';
+      const note = get(p + '-note').trim();
+      const reflection = get(p + '-reflection').trim();
+      const qImg = p === 'd' ? fs.imgs.dq : fs.imgs.mq;
+      const aImg = p === 'd' ? fs.imgs.da : fs.imgs.ma;
+      const qType = fs.selQType || '';
+      if (!question && !qImg) { toast('请输入题目内容或上传题目图片', true); return; }
+
+      const editId = editingQId[p];
+      if (editId != null) {
+        // 编辑模式：原地更新，保留 id / 重做记录 / 录入日期
+        const idx = questions.findIndex(q => String(q.id) === String(editId));
+        if (idx === -1) { toast('原题目已不存在，无法保存', true); editingQId[p] = null; return; }
+        const old = questions[idx];
+        questions[idx] = {
+          ...old, subject, level, question, answer, note, reflection, qImg, aImg,
+          notebookId, mainTag: fs.selMain, subTags: [...fs.selSubs], causes: { ...fs.causes }, qType
+        };
+        saveQData();
+        editingQId[p] = null;
+        resetSaveBtn(p);
+        clearForm(p);
+        toast('修改已保存');
+        // 返回该题详情页查看
+        currentQId = String(editId);
+        if (p === 'd') { dShow('bank'); document.getElementById('d-bank-qlist').style.display = 'none'; document.getElementById('d-q-view').style.display = ''; document.getElementById('d-retry-count').textContent = questions[idx].retryCount || 0; setMode('d', 'review'); }
+        else { openQView('m', editId); setMode('m', 'review'); }
+        return;
+      }
+
+      // 新建模式
+      questions.unshift({
+        id: Date.now(), subject, level, question, answer, note, reflection, qImg, aImg,
+        notebookId, mainTag: fs.selMain, subTags: [...fs.selSubs], causes: { ...fs.causes }, qType, retryCount: 0, date: new Date().toLocaleDateString('zh-CN')
+      });
+      saveQData(); showSuccess(); clearForm(p);
+    }
+
+    // 把已有题目载入录入表单进行编辑
+    function editQ(p) {
+      const q = getQ();
+      if (!q || !q.id) { toast('未找到题目', true); return; }
+      const fs = formState[p];
+      // 文本字段
+      const setVal = (f, v) => { const el = document.getElementById(p + '-' + f); if (el) el.value = v || ''; };
+      setVal('level', q.level);
+      setVal('question', q.question);
+      setVal('answer', q.answer);
+      setVal('note', q.note);
+      setVal('reflection', q.reflection);
+      // 错题本下拉
+      const nbSel = document.getElementById(p + '-notebook'); if (nbSel) nbSel.value = q.notebookId || '';
+      // 结构化字段
+      fs.selSubject = q.subject || null;
+      fs.selQType = q.qType || null;
+      fs.selMain = q.mainTag || null;
+      fs.selSubs = Array.isArray(q.subTags) ? [...q.subTags] : [];
+      fs.causes = q.causes ? { ...q.causes } : {};
+      fs.activeCauses = new Set(Object.keys(fs.causes));
+      // 图片：先清掉再恢复
+      if (p === 'd') {
+        fs.imgs = { dq: q.qImg || null, da: q.aImg || null };
+        if (q.qImg) applyImgData('dq', q.qImg); else removeImg('dq');
+        if (q.aImg) applyImgData('da', q.aImg); else removeImg('da');
+      } else {
+        fs.imgs = { mq: q.qImg || null, ma: q.aImg || null };
+        if (q.qImg) applyImgData('mq', q.qImg); else removeImg('mq');
+        if (q.aImg) applyImgData('ma', q.aImg); else removeImg('ma');
+      }
+      // 重渲染所有可视选择区
+      renderSubjectTags(p);
+      renderTags(p, fs.selSubject);
+      renderCauseChips(p);
+      renderQTypeTags(p);
+      // 进入编辑模式
+      editingQId[p] = q.id;
+      const btn = document.getElementById(p + '-save-btn');
+      if (btn) btn.innerHTML = '<i class="ti ti-device-floppy"></i>保存修改';
+      // 跳转到录入页
+      _editNav = true;
+      if (p === 'd') { dShow('add'); document.getElementById('d-page-add').scrollTop = 0; }
+      else { mShow('add'); }
+      _editNav = false;
+      toast('正在编辑该题，修改后点「保存修改」');
+    }
+
+    function resetSaveBtn(p) {
+      const btn = document.getElementById(p + '-save-btn');
+      if (btn) btn.innerHTML = '<i class="ti ti-check"></i>存入错题集';
+    }
+    function clearForm(p) {
+      ['level', 'notebook', 'question', 'answer', 'note', 'reflection'].forEach(f => { const el = document.getElementById(p + '-' + f); if (el) el.value = ''; });
+      const fs = formState[p]; fs.selSubject = null; fs.selMain = null; fs.selSubs = []; fs.causes = {}; fs.activeCauses = new Set(); fs.selQType = null;
+      if (p === 'd') { fs.imgs = { dq: null, da: null }; removeImg('dq'); removeImg('da'); }
+      else { fs.imgs = { mq: null, ma: null }; removeImg('mq'); removeImg('ma'); }
+      renderSubjectTags(p); renderTags(p, null); renderCauseChips(p); renderQTypeTags(p);
+      editingQId[p] = null; resetSaveBtn(p); // 退出编辑模式
+    }
+    function selQType(p, t) { formState[p].selQType = formState[p].selQType === t ? null : t; renderQTypeTags(p); }
+    function renderQTypeTags(p) {
+      const sel = formState[p].selQType;
+      const grid = document.getElementById(p + '-qtype-tags'); if (!grid) return;
+      ['选择题', '填空题', '大题-计算题', '大题-证明题'].forEach(t => {
+        const span = grid.querySelector(`span[onclick="selQType('${p}','${t}')"]`);
+        if (span) span.className = 'tag' + (sel === t ? ' selected' : '');
+      });
+    }
+    function showSuccess() {
+      const el = document.getElementById('success-overlay'); el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1100);
+    }
+
+    // ══════════════════════════════════════
+    // FOLDERS & NOTEBOOKS
+    // ══════════════════════════════════════
+    function openNbModal(fid) {
+      document.getElementById('new-nb-name').value = ''; document.getElementById('new-nb-icon').value = '📘'; selNbIcon = '📘';
+      document.querySelectorAll('.nb-icon-opt').forEach(s => s.classList.remove('nb-icon-selected'));
+      document.querySelector('.nb-icon-opt').classList.add('nb-icon-selected');
+      document.getElementById('new-nb-folder').innerHTML = '<option value="">无（根目录）</option>' + folders.map(f => `<option value="${f.id}" ${f.id === fid ? 'selected' : ''}>${f.name}</option>`).join('');
+      openModal('mo-nb');
+    }
+    function pickNbIcon(el, icon) { selNbIcon = icon; document.getElementById('new-nb-icon').value = icon; document.querySelectorAll('.nb-icon-opt').forEach(s => s.classList.remove('nb-icon-selected')); el.classList.add('nb-icon-selected'); }
+    function createFolder() { const name = document.getElementById('new-folder-name').value.trim(); if (!name) { toast('请输入文件夹名称', true); return; } folders.push({ id: 'f' + Date.now(), name }); saveF(); closeModal('mo-folder'); refreshAll(); toast('文件夹已创建'); }
+    function createNotebook() { const name = document.getElementById('new-nb-name').value.trim(); if (!name) { toast('请输入错题本名称', true); return; } const folderId = document.getElementById('new-nb-folder').value || null; const icon = document.getElementById('new-nb-icon').value || '📘'; notebooks.push({ id: 'nb' + Date.now(), name, icon, folderId }); saveNb(); closeModal('mo-nb'); refreshAll(); toast('错题本已创建'); }
+    function refreshAll() { renderDSidebar(); dBankOverview(); renderMBank(); }
+
+    function openMoveNb(nbId) {
+      movingNbId = nbId; const nb = notebooks.find(n => n.id === nbId);
+      document.getElementById('move-nb-name').textContent = nb?.name || '';
+      document.getElementById('move-nb-target').innerHTML = '<option value="">根目录（不在任何文件夹）</option>' + folders.map(f => `<option value="${f.id}" ${nb?.folderId === f.id ? 'selected' : ''}>${f.name}</option>`).join('');
+      openModal('mo-move-nb');
+    }
+    function doMoveNb() { const nb = notebooks.find(n => n.id === movingNbId); if (!nb) return; nb.folderId = document.getElementById('move-nb-target').value || null; saveNb(); closeModal('mo-move-nb'); refreshAll(); toast('已移动'); }
+
+    // ══════════════════════════════════════
+    // DELETE
+    // ══════════════════════════════════════
+    function askDel(type, id) {
+      let msg = '';
+      if (type === 'folder') { const f = folders.find(x => x.id === id); const n = notebooks.filter(x => x.folderId === id).length; msg = `确定删除文件夹「${f?.name}」？内含${n}个错题本将移至根目录。`; _delCb = () => doDelFolder(id); }
+      else if (type === 'nb') { const nb = notebooks.find(x => x.id === id); const c = questions.filter(q => q.notebookId === id).length; msg = `确定删除错题本「${nb?.name}」？内含${c}道题目将一并删除。`; _delCb = () => doDelNb(id); }
+      else { msg = '确定删除这道题？不可撤销。'; _delCb = () => doDelQ(id); }
+      document.getElementById('delete-msg').textContent = msg;
+      document.getElementById('del-confirm-btn').onclick = () => { _delCb && _delCb(); closeModal('mo-delete'); };
+      openModal('mo-delete');
+    }
+    function doDelFolder(id) { notebooks.forEach(n => { if (n.folderId === id) n.folderId = null; }); folders = folders.filter(f => f.id !== id); saveF(); saveNb(); refreshAll(); toast('文件夹已删除'); }
+    function doDelNb(id) { questions = questions.filter(q => q.notebookId !== id); notebooks = notebooks.filter(n => n.id !== id); saveQData(); saveNb(); refreshAll(); toast('错题本已删除'); }
+    function doDelQ(id) { questions = questions.filter(q => String(q.id) !== String(id)); saveQData(); if (currentNbId) renderDeskQList(''); toast('已删除'); }
+
+    // ══════════════════════════════════════
+    // PRACTICE
+    // ══════════════════════════════════════
+    function startPractice(p) {
+      const subj = document.getElementById(p + '-prac-subj').value;
+      const cnt = Math.max(1, parseInt(document.getElementById(p + '-prac-cnt').value) || 10);
+      let pool = subj ? questions.filter(q => q.subject === subj) : [...questions];
+      pool = pool.sort(() => Math.random() - .5).slice(0, cnt);
+      if (!pool.length) { toast('暂无符合条件的错题', true); return; }
+      document.getElementById(p + '-prac-list').innerHTML = pool.map((q, i) => examQHtml(q, i, 'prac' + p)).join('');
+    }
+
+    // ══════════════════════════════════════
+    // ANALYSIS
+    // ══════════════════════════════════════
+    function renderAnalysis(p) {
+      const total = questions.length, subjC = new Set(questions.map(q => q.subject).filter(Boolean)).size;
+      const cm = {}; questions.forEach(q => Object.entries(q.causes || {}).forEach(([c, v]) => { if (v > 0) cm[c] = (cm[c] || 0) + v; }));
+      const top = Object.entries(cm).sort((a, b) => b[1] - a[1])[0];
+      const kt = new Set(questions.map(q => q.mainTag).filter(Boolean)).size;
+      const statHtml = (grid) => `<div class="stat-card"><div class="stat-label">错题总量</div><div class="stat-val amber">${total}</div></div>
+    <div class="stat-card"><div class="stat-label">涉及学科</div><div class="stat-val teal">${subjC}</div></div>
+    <div class="stat-card"><div class="stat-label">主要错因</div><div class="stat-val coral" style="font-size:13px;margin-top:4px">${top ? top[0] : '—'}</div></div>
+    <div class="stat-card"><div class="stat-label">知识点数</div><div class="stat-val purple">${kt}</div></div>`;
+      document.getElementById(p + '-analysis-stats').innerHTML = statHtml();
+      const sorted = Object.entries(cm).sort((a, b) => b[1] - a[1]);
+      const maxV = sorted[0]?.[1] || 1;
+      const sumV = sorted.reduce((a, [, v]) => a + v, 0) || 1;
+      const colors = ['var(--coral-400)', 'var(--amber-400)', 'var(--purple-400)', 'var(--blue-400)', 'var(--teal-400)', 'var(--green-400)'];
+      document.getElementById(p + '-cause-breakdown').innerHTML = sorted.length ? sorted.map(([c, v], i) => `<div class="analysis-row"><span class="analysis-label">${c}</span><div class="analysis-bar-wrap"><div class="analysis-bar" style="width:${Math.round(v / maxV * 100)}%;background:${colors[i % colors.length]}"></div></div><span class="analysis-pct">${Math.round(v / sumV * 100)}%</span></div>`).join('') : '<p style="color:var(--text3);font-size:13px">暂无数据</p>';
+      const tipsHtml = sorted.slice(0, 3).map(([c]) => TIPS[c] ? `<div class="suggestion-item"><div class="suggestion-title">${c}</div><div class="suggestion-desc">${TIPS[c]}</div></div>` : '').filter(Boolean).join('') || '<p style="color:var(--text3);font-size:13px">暂无建议</p>';
+      document.getElementById(p + '-suggestions').innerHTML = tipsHtml;
+    }
+    function renderWeak(p) { const tm = {}; questions.forEach(q => { if (q.mainTag) tm[q.mainTag] = (tm[q.mainTag] || 0) + 1; (q.subTags || []).forEach(t => { tm[t] = (tm[t] || 0) + .5; }); }); const sorted = Object.entries(tm).sort((a, b) => b[1] - a[1]); const el = document.getElementById(p === 'd' ? 'd-weak-content' : 'm-weak-content'); if (!el) return; el.innerHTML = sorted.length ? `<div class="card-title" style="margin-bottom:12px"><i class="ti ti-target-arrow"></i>知识点薄弱排行</div>` + sorted.map(([k, v], i) => `<div class="weak-row"><span class="weak-rank">${i + 1}</span><span class="weak-name">${k}</span><span class="weak-count">${Math.round(v)}题</span><div class="weak-bar-wrap"><div class="weak-bar" style="width:${Math.min(Math.round(v / sorted[0][1] * 100), 100)}%"></div></div></div>`).join('') : '<p style="color:var(--text3);font-size:13px">暂无数据</p>'; }
+
+    // ══════════════════════════════════════
+    // EXAM
+    // ══════════════════════════════════════
+    let manualSelected = { d: new Set(), m: new Set() };
+    function onExamTypeChange(p, v) {
+      const sw = document.getElementById(p + '-exam-subj-wrap');
+      const cw = document.getElementById(p + '-exam-cause-wrap');
+      const mw = document.getElementById(p + '-exam-manual-wrap');
+      const cntw = document.getElementById(p + '-exam-cnt-wrap');
+      if (sw) sw.style.display = v === 'subject' ? '' : 'none';
+      if (cw) cw.style.display = v === 'cause' ? '' : 'none';
+      if (mw) { mw.style.display = v === 'manual' ? '' : 'none'; if (v === 'manual') { populateManualNbSelect(p); renderManualPicker(p); } }
+      if (cntw) cntw.style.display = v === 'manual' ? 'none' : '';
+    }
+    function populateManualNbSelect(p) {
+      const sel = document.getElementById(p + '-exam-manual-nb'); if (!sel) return;
+      sel.innerHTML = notebooks.map(n => `<option value="${n.id}">${n.icon || '📘'} ${n.name}</option>`).join('');
+    }
+    function renderManualPicker(p) {
+      const nbId = document.getElementById(p + '-exam-manual-nb')?.value;
+      const qtype = document.getElementById(p + '-exam-manual-qtype')?.value || '';
+      const el = document.getElementById(p + '-exam-manual-list'); if (!el) return;
+      let list = nbId ? questions.filter(q => q.notebookId === nbId) : [...questions];
+      if (qtype) list = list.filter(q => q.qType === qtype);
+      if (!list.length) { el.innerHTML = '<p style="font-size:12px;color:var(--text3);padding:8px">该错题本暂无题目</p>'; updateManualCount(p); return; }
+      el.innerHTML = list.map(q => {
+        const checked = manualSelected[p].has(String(q.id));
+        const preview = (q.question || '（见图）').slice(0, 40) + (q.question && q.question.length > 40 ? '…' : '');
+        const qTypeHtml = q.qType ? `<span class="qtype-badge" style="margin-left:4px">${q.qType}</span>` : '';
+        return `<label style="display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:6px;cursor:pointer;border-bottom:1px solid var(--border);margin-bottom:0" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background=''">
+      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleManual('${p}','${q.id}',this.checked)" style="margin-top:2px;accent-color:var(--accent)">
+      <span style="flex:1;min-width:0">
+        <span style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:2px">
+          ${q.subject ? `<span class="sbadge">${q.subject}</span>` : ''}${qTypeHtml}
+        </span>
+        <span style="font-size:13px;color:var(--text)">${preview}</span>
+      </span>
+    </label>`;
+      }).join('');
+      updateManualCount(p);
+    }
+    function toggleManual(p, id, checked) {
+      if (checked) manualSelected[p].add(String(id));
+      else manualSelected[p].delete(String(id));
+      updateManualCount(p);
+    }
+    function manualSelectAll(p, sel) {
+      const nbId = document.getElementById(p + '-exam-manual-nb')?.value;
+      const qtype = document.getElementById(p + '-exam-manual-qtype')?.value || '';
+      let list = nbId ? questions.filter(q => q.notebookId === nbId) : [...questions];
+      if (qtype) list = list.filter(q => q.qType === qtype);
+      if (sel) list.forEach(q => manualSelected[p].add(String(q.id)));
+      else list.forEach(q => manualSelected[p].delete(String(q.id)));
+      renderManualPicker(p);
+    }
+    function updateManualCount(p) {
+      const el = document.getElementById(p + '-manual-count'); if (el) el.textContent = manualSelected[p].size;
+    }
+    function generateExam(p) {
+      const type = document.getElementById(p + '-exam-type').value;
+      const cnt = Math.max(1, parseInt(document.getElementById(p + '-exam-cnt')?.value || 10) || 10);
+      let pool = [...questions];
+      if (type === 'manual') {
+        if (!manualSelected[p].size) { toast('请至少选择一道题目', true); return; }
+        pool = questions.filter(q => manualSelected[p].has(String(q.id)));
+      } else if (type === 'subject') { const s = document.getElementById(p + '-exam-subj').value; pool = pool.filter(q => q.subject === s); }
+      else if (type === 'weak') { const tm = {}; questions.forEach(q => { if (q.mainTag) tm[q.mainTag] = (tm[q.mainTag] || 0) + 1; }); const top = Object.entries(tm).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t); pool = pool.filter(q => top.includes(q.mainTag)); }
+      else if (type === 'cause') { const c = document.getElementById(p + '-exam-cause')?.value; if (c) pool = pool.filter(q => q.causes && q.causes[c] > 0); }
+      currentExam = type === 'manual' ? pool : pool.sort(() => Math.random() - .5).slice(0, cnt);
+      examScores = {};
+      if (!currentExam.length) { toast('该条件下没有足够题目', true); return; }
+      const tl = { comprehensive: '综合卷', subject: '专题卷', weak: '薄弱知识点卷', cause: '针对错因卷', manual: '自选题目卷' }[type];
+      const prev = document.getElementById(p + '-exam-preview'); const info = document.getElementById(p + '-exam-preview-info');
+      if (prev) prev.style.display = ''; if (info) info.textContent = `${tl} · 共 ${currentExam.length} 题`;
+      toast('试卷生成成功！');
+    }
+    function examQHtml(q, i, prefix) {
+      const hqi = q.qImg && q.qImg.length > 10, hai = q.aImg && q.aImg.length > 10;
+      return `<div class="exam-q">
+    <div class="exam-q-num">第${i + 1}题 <span class="sbadge">${q.subject || ''}</span>${q.mainTag ? `<span style="font-size:11px;color:var(--text3)">${q.mainTag}</span>` : ''}</div>
+    ${hqi ? `<img src="${q.qImg}" class="exam-q-img" onclick="openLB(this.src)">` : ''}
+    <div class="exam-q-text">${q.question || '（见图）'}</div>
+    <div style="margin-bottom:10px">
+      <button class="btn btn-outline btn-sm" onclick="revealAns('${prefix}',${q.id})"><i class="ti ti-eye"></i>对答案</button>
+    </div>
+    <div id="${prefix}-rev-${q.id}" style="display:none;margin-bottom:12px">
+      <div class="review-section" style="margin-bottom:10px">
+        <div class="review-label">参考答案</div>
+        <div class="review-answer">${q.answer || '（见图）'}</div>
+        ${hai ? `<img src="${q.aImg}" style="max-width:100%;border-radius:5px;margin-top:6px;cursor:zoom-in" onclick="openLB(this.src)">` : ''}
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:12px">
+        <div style="font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:500">这次做对了吗？</div>
+        <div style="display:flex;gap:10px">
+          <button class="score-btn score-correct" id="${prefix}-c-${q.id}" onclick="markScore('${prefix}',${q.id},'correct')" style="padding:7px 18px;font-size:13px">✓ 做对了</button>
+          <button class="score-btn score-wrong" id="${prefix}-w-${q.id}" onclick="markScore('${prefix}',${q.id},'wrong')" style="padding:7px 18px;font-size:13px">✗ 做错了</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+    }
+    function revealAns(prefix, id) { const el = document.getElementById(prefix + '-rev-' + id); if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
+    function markScore(prefix, id, res) { document.getElementById(prefix + '-c-' + id).classList.toggle('chosen', res === 'correct'); document.getElementById(prefix + '-w-' + id).classList.toggle('chosen', res === 'wrong'); if (prefix === 'exam') examScores[id] = res; }
+    function renderDoExam(p) { const el = document.getElementById(p + '-doexam-content'); if (!currentExam.length) { el.innerHTML = `<div class="empty"><i class="ti ti-file-text"></i><p>请先生成试卷</p></div>`; return; } el.innerHTML = `<div class="page-header"><div class="page-title">答题</div><div class="page-sub">共${currentExam.length}题</div></div>` + currentExam.map((q, i) => examQHtml(q, i, 'exam')).join('') + `<div style="display:flex;justify-content:flex-end;padding-bottom:40px;margin-top:8px"><button class="btn btn-primary" onclick="finishExam('${p}')"><i class="ti ti-chart-bar"></i>提交查看成绩</button></div><div id="${p}-exam-result"></div>`; }
+    function finishExam(p) { const total = currentExam.length, scored = Object.keys(examScores).length, correct = Object.values(examScores).filter(v => v === 'correct').length, rate = scored ? Math.round(correct / scored * 100) : 0; const el = document.getElementById(p + '-exam-result'); el.innerHTML = `<div class="result-card"><div style="font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px"><i class="ti ti-trophy" style="color:var(--amber-400)"></i>本次成绩</div><div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;gap:8px"><div class="stat-card"><div class="stat-label">总题数</div><div class="stat-val">${total}</div></div><div class="stat-card"><div class="stat-label">已掌握</div><div class="stat-val teal">${correct}</div></div><div class="stat-card"><div class="stat-label">掌握率</div><div class="stat-val ${rate >= 80 ? 'teal' : rate >= 60 ? 'amber' : 'coral'}">${rate}%</div></div></div><p style="font-size:13px;color:var(--text2)">${rate >= 80 ? '🎉 掌握良好，继续保持！' : rate >= 60 ? '还有提升空间，建议重做错误题目。' : '掌握率偏低，建议重点复习这批知识点。'}</p></div>`; el.scrollIntoView({ behavior: 'smooth' }); }
+
+    // ══════════════════════════════════════
+    // IMPORT / EXPORT
+    // ══════════════════════════════════════
+    let _exportScope = 'all'; // 'all'|'folder'|'notebook'
+
+    function initDataIO(p) {
+      const pre = p === 'm' ? 'm-' : '';
+      // populate folder & nb selects
+      const fSel = document.getElementById(pre + 'export-folder-id');
+      const nSel = document.getElementById(pre + 'export-nb-id');
+      if (fSel) fSel.innerHTML = '<option value="">选择文件夹…</option>' + folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+      if (nSel) nSel.innerHTML = '<option value="">选择错题本…</option>' + notebooks.map(n => `<option value="${n.id}">${n.icon || '📘'} ${n.name}</option>`).join('');
+      // reset to 'all' selected
+      _exportScope = 'all';
+      const grid = document.getElementById(pre + 'export-scope-grid');
+      if (grid) { grid.querySelectorAll('.io-scope-card').forEach((c, i) => c.classList.toggle('selected', i === 0)); }
+      const fWrap = document.getElementById(pre + 'export-folder-sel');
+      const nWrap = document.getElementById(pre + 'export-nb-sel');
+      if (fWrap) fWrap.style.display = 'none';
+      if (nWrap) nWrap.style.display = 'none';
+      const res = document.getElementById('import-result-' + (p === 'm' ? 'm' : 'd'));
+      if (res) res.innerHTML = '';
+    }
+
+    function selectExportScope(scope, el, p) {
+      _exportScope = scope;
+      const pre = p === 'm' ? 'm-' : '';
+      const grid = document.getElementById(pre + 'export-scope-grid');
+      if (grid) grid.querySelectorAll('.io-scope-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      const fWrap = document.getElementById(pre + 'export-folder-sel');
+      const nWrap = document.getElementById(pre + 'export-nb-sel');
+      if (fWrap) fWrap.style.display = scope === 'folder' ? '' : 'none';
+      if (nWrap) nWrap.style.display = scope === 'notebook' ? '' : 'none';
+    }
+
+    function buildExportPayload(p) {
+      const pre = p === 'm' ? 'm-' : '';
+      let expQs, expNbs, expFolders;
+      if (_exportScope === 'all') {
+        expQs = [...questions]; expNbs = [...notebooks]; expFolders = [...folders];
+      } else if (_exportScope === 'folder') {
+        const fid = document.getElementById(pre + 'export-folder-id')?.value;
+        if (!fid) { toast('请选择文件夹', true); return null; }
+        expFolders = folders.filter(f => f.id === fid);
+        expNbs = notebooks.filter(n => n.folderId === fid);
+        const nbIds = new Set(expNbs.map(n => n.id));
+        expQs = questions.filter(q => nbIds.has(q.notebookId));
+      } else {
+        const nid = document.getElementById(pre + 'export-nb-id')?.value;
+        if (!nid) { toast('请选择错题本', true); return null; }
+        expNbs = notebooks.filter(n => n.id === nid);
+        expFolders = [];
+        expQs = questions.filter(q => q.notebookId === nid);
+      }
+      // collect all tags referenced by exported questions
+      const usedSubjects = new Set(expQs.map(q => q.subject).filter(Boolean));
+      const usedCauses = new Set(expQs.flatMap(q => Object.keys(q.causes || {})));
+      const usedCustomTags = new Set(expQs.flatMap(q => [q.mainTag, ...(q.subTags || [])]).filter(t => t && customTags.includes(t)));
+      return {
+        _version: 1,
+        _exported: new Date().toISOString(),
+        _scope: _exportScope,
+        questions: expQs,
+        notebooks: expNbs,
+        folders: expFolders,
+        subjects: [...usedSubjects],
+        customTags: [...usedCustomTags],
+        causes: [...usedCauses],
+      };
+    }
+
+    async function doExport(p = 'd') {
+      const payload = buildExportPayload(p);
+      if (!payload) return;
+      const json = JSON.stringify(payload, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const ts = new Date().toISOString().slice(0, 10);
+      const fname = `错题数据_${ts}_${payload._scope}.json`;
+      // Try showSaveFilePicker first (Chrome/Edge)
+      if (window.showSaveFilePicker) {
+        try {
+          const fh = await window.showSaveFilePicker({ suggestedName: fname, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+          const w = await fh.createWritable();
+          await w.write(blob); await w.close();
+          toast(`已导出 ${payload.questions.length} 道题目`);
+          const info = document.getElementById('export-info');
+          if (info) info.textContent = `共 ${payload.questions.length} 题 · ${(blob.size / 1024).toFixed(1)} KB`;
+          return;
+        } catch (e) { if (e.name === 'AbortError') return; /* fall through */ }
+      }
+      // Fallback: download link
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = fname; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`已导出 ${payload.questions.length} 道题目`);
+      const info = document.getElementById('export-info');
+      if (info) info.textContent = `共 ${payload.questions.length} 题 · ${(blob.size / 1024).toFixed(1)} KB`;
+    }
+
+    function handleImportDrop(e, p) {
+      e.preventDefault();
+      document.getElementById('import-drop-' + p)?.classList.remove('drag-over');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) processImportFile(file, p);
+    }
+    function handleImportFile(input, p) {
+      const file = input.files?.[0];
+      if (file) processImportFile(file, p);
+      input.value = '';
+    }
+    function processImportFile(file, p) {
+      const resEl = document.getElementById('import-result-' + (p === 'm' ? 'm' : 'd'));
+      if (!file.name.endsWith('.json')) { if (resEl) resEl.innerHTML = '<div class="import-result err">请选择 .json 文件</div>'; return; }
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data._version || !Array.isArray(data.questions)) { throw new Error('文件格式不正确'); }
+          const result = mergeImport(data);
+          if (resEl) resEl.innerHTML = `<div class="import-result ok">✓ 导入成功：新增 ${result.newQ} 道题目、${result.newNb} 个错题本、${result.newF} 个文件夹、${result.newTags} 个标签</div>`;
+          toast(`导入完成，新增 ${result.newQ} 道题目`);
+          refreshAll();
+        } catch (err) {
+          if (resEl) resEl.innerHTML = `<div class="import-result err">✗ 导入失败：${err.message}</div>`;
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function mergeImport(data) {
+      let newQ = 0, newNb = 0, newF = 0, newTags = 0;
+      // ID remap tables
+      const folderIdMap = {}, nbIdMap = {};
+
+      // 1. merge folders
+      (data.folders || []).forEach(f => {
+        const existingName = folders.find(x => x.name === f.name);
+        if (existingName) { folderIdMap[f.id] = existingName.id; }
+        else {
+          const newId = 'f' + Date.now() + Math.random().toString(36).slice(2, 6);
+          folderIdMap[f.id] = newId;
+          folders.push({ ...f, id: newId });
+          newF++; saveF();
+        }
+      });
+
+      // 2. merge notebooks
+      (data.notebooks || []).forEach(nb => {
+        const newFolderId = nb.folderId ? folderIdMap[nb.folderId] || null : null;
+        const existing = notebooks.find(x => x.name === nb.name && x.folderId === newFolderId);
+        if (existing) { nbIdMap[nb.id] = existing.id; }
+        else {
+          const newId = 'nb' + Date.now() + Math.random().toString(36).slice(2, 6);
+          nbIdMap[nb.id] = newId;
+          notebooks.push({ ...nb, id: newId, folderId: newFolderId });
+          newNb++; saveNb();
+        }
+      });
+
+      // 3. merge subjects
+      (data.subjects || []).forEach(s => { if (!subjects.includes(s)) { subjects.push(s); newTags++; } });
+      saveSubs();
+
+      // 4. merge customTags
+      (data.customTags || []).forEach(t => { if (!customTags.includes(t)) { customTags.push(t); newTags++; } });
+      saveCTags();
+
+      // 5. merge causes
+      (data.causes || []).forEach(c => { if (!allCauses.includes(c)) { allCauses.push(c); newTags++; } });
+      saveCauses();
+
+      // 6. merge questions with new IDs
+      const existingIds = new Set(questions.map(q => String(q.id)));
+      (data.questions || []).forEach(q => {
+        let newId = Date.now() + Math.floor(Math.random() * 100000);
+        while (existingIds.has(String(newId))) newId++;
+        existingIds.add(String(newId));
+        const newNbId = nbIdMap[q.notebookId] || q.notebookId || 'default';
+        questions.push({ ...q, id: newId, notebookId: newNbId });
+        newQ++;
+      });
+      saveQData();
+
+      return { newQ, newNb, newF, newTags };
+    }
+
+    // ══════════════════════════════════════
+    // EXPORT AS IMAGE
+    // ══════════════════════════════════════
+    function exportQCard(p) {
+      const q = getQ(); if (!q.id) { toast('未找到题目', true); return; }
+      // Build card HTML
+      const levelMap = { primary: '小学', junior: '初中', senior: '高中', college: '大学' };
+      const badgesHtml = [
+        q.subject ? `<span class="export-card-sbadge">${q.subject}</span>` : '',
+        q.qType ? `<span class="export-card-qtype">${q.qType}</span>` : '',
+        q.level ? `<span class="export-card-sbadge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)">${levelMap[q.level] || q.level}</span>` : '',
+      ].filter(Boolean).join('');
+
+      // tags
+      const tagsHtml = [(q.mainTag ? `<span class="export-card-tag ec-main">${q.mainTag}</span>` : ''), (q.subTags || []).map(t => `<span class="export-card-tag">${t}</span>`).join('')].join('');
+
+      // causes
+      const causeEntries = Object.entries(q.causes || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+      const total = causeEntries.reduce((s, [, v]) => s + v, 0);
+      const causesHtml = causeEntries.length ? `
+    <div class="export-card-divider"></div>
+    <div class="export-card-section-label">错因量表</div>
+    ${causeEntries.map(([c, v]) => `
+      <div class="export-card-cause-row">
+        <span class="export-card-cause-label">${c}</span>
+        <div class="export-card-cause-bar-wrap"><div class="export-card-cause-bar" style="width:${total ? Math.round(v / total * 100) : 0}%"></div></div>
+        <span class="export-card-cause-pct">${v}%</span>
+      </div>`).join('')}` : '';
+
+      // note / reflection
+      const noteHtml = (q.note || q.reflection) ? `
+    <div class="export-card-divider"></div>
+    ${q.note ? `<div style="margin-bottom:10px"><div class="export-card-section-label">重难点</div><div style="font-size:13px;color:#2A2A28;line-height:1.7">${q.note}</div></div>` : ''}
+    ${q.reflection ? `<div><div class="export-card-section-label" style="color:#BA7517">感想</div><div style="font-size:13px;color:#2A2A28;line-height:1.7">${q.reflection}</div></div>` : ''}` : '';
+
+      const hasQI = q.qImg && q.qImg.length > 10;
+      const hasAI = q.aImg && q.aImg.length > 10;
+
+      const cardHtml = `
+    <div class="export-card-header">
+      <div class="export-card-brand">
+        知不足斋 · 攻玉录
+        <strong>错题卡片</strong>
+      </div>
+      <div class="export-card-badges">${badgesHtml}</div>
+    </div>
+    <div class="export-card-body">
+      <div class="export-card-section-label">题目</div>
+      <div class="export-card-question">${q.question || '（见图）'}</div>
+      ${hasQI ? `<img src="${q.qImg}" style="max-width:100%;border-radius:8px;margin-top:8px;display:block">` : ''}
+      <div class="export-card-divider"></div>
+      <div class="export-card-section-label">参考答案</div>
+      <div class="export-card-answer">${q.answer || '（见图）'}</div>
+      ${hasAI ? `<img src="${q.aImg}" style="max-width:100%;border-radius:8px;margin-top:8px;display:block">` : ''}
+      ${tagsHtml ? `<div class="export-card-divider"></div><div class="export-card-section-label">知识点</div><div class="export-card-tags">${tagsHtml}</div>` : ''}
+      ${causesHtml}
+      ${noteHtml}
+    </div>
+    <div class="export-card-footer">
+      <span class="export-card-footer-left">${q.date || ''}</span>
+      <span class="export-card-footer-right">学然后知不足 · 他山之石，可以攻玉</span>
+    </div>`;
+
+      const cardEl = document.getElementById('export-card-el');
+      cardEl.innerHTML = cardHtml;
+
+      // Show loading overlay
+      const overlay = document.createElement('div');
+      overlay.className = 'export-overlay';
+      overlay.innerHTML = '<div class="export-overlay-box"><i class="ti ti-loader-2 ti-spin"></i>正在生成图片…</div>';
+      document.body.appendChild(overlay);
+
+      // Render off-screen then capture
+      const wrap = document.getElementById('export-card-wrap');
+      wrap.style.left = '-9999px';
+      wrap.style.top = '0';
+      wrap.style.zIndex = '-1';
+
+      setTimeout(() => {
+        html2canvas(cardEl, {
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+        }).then(canvas => {
+          document.body.removeChild(overlay);
+          canvas.toBlob(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const ts = new Date().toISOString().slice(0, 10);
+            const subj = q.subject || '错题';
+            a.href = url; a.download = `知不足斋_${subj}_${ts}.png`; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            toast('图片已导出！');
+          }, 'image/png');
+        }).catch(err => {
+          document.body.removeChild(overlay);
+          toast('导出失败：' + err.message, true);
+        });
+      }, 100);
+    }
+
+    // ══════════════════════════════════════
+    // TAG SETTINGS
+    // ══════════════════════════════════════
+    function setTagTab(tab) {
+      currentTagTab = tab;
+      document.querySelectorAll('#d-page-tagsettings .tab-item').forEach((t, i) => t.classList.toggle('active', ['subject', 'knowledge', 'cause'][i] === tab));
+      renderTagSettings();
+    }
+    let addTagType = null;
+    function renderTagSettings() {
+      const el = document.getElementById('tag-settings-content'); if (!el) return;
+      if (currentTagTab === 'subject') {
+        el.innerHTML = `<div class="card"><div class="card-title"><i class="ti ti-book"></i>学科标签</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="ts-add-input" placeholder="新学科名称…"><button class="btn btn-primary btn-sm" onclick="tsAdd('subject')"><i class="ti ti-plus"></i>添加</button></div>
+      ${subjects.map(s => `<div class="tag-setting-item"><span class="tag-setting-name">${s}</span><button class="btn btn-danger btn-xs" onclick="tsDel('subject','${escQ(s)}')"><i class="ti ti-trash"></i>删除</button></div>`).join('')}
+    </div>`;
+      } else if (currentTagTab === 'knowledge') {
+        el.innerHTML = `<div class="card"><div class="card-title"><i class="ti ti-tags"></i>自定义知识点标签</div>
+      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">预设知识点不可在此删除，可在录入页删除自定义知识点</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="ts-add-input" placeholder="新知识点名称…"><button class="btn btn-primary btn-sm" onclick="tsAdd('knowledge')"><i class="ti ti-plus"></i>添加</button></div>
+      ${customTags.length ? customTags.map(t => `<div class="tag-setting-item"><span class="tag-setting-name">${t}</span><button class="btn btn-danger btn-xs" onclick="tsDel('knowledge','${escQ(t)}')"><i class="ti ti-trash"></i>删除</button></div>`).join('') : '<p style="font-size:13px;color:var(--text3)">暂无自定义知识点</p>'}
+    </div>`;
+      } else {
+        el.innerHTML = `<div class="card"><div class="card-title"><i class="ti ti-mood-confused"></i>错因标签</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="ts-add-input" placeholder="新错因名称…"><button class="btn btn-primary btn-sm" onclick="tsAdd('cause')"><i class="ti ti-plus"></i>添加</button></div>
+      ${allCauses.map(c => `<div class="tag-setting-item"><span class="tag-setting-name">${c}</span><button class="btn btn-danger btn-xs" onclick="tsDel('cause','${escQ(c)}')"><i class="ti ti-trash"></i>删除</button></div>`).join('')}
+    </div>`;
+      }
+    }
+    function tsAdd(type) {
+      const v = document.getElementById('ts-add-input')?.value.trim(); if (!v) return;
+      if (type === 'subject' && !subjects.includes(v)) { subjects.push(v); saveSubs(); renderSubjectTags('d'); renderSubjectTags('m'); populateSubjectSelects(); }
+      else if (type === 'knowledge' && !customTags.includes(v)) { customTags.push(v); saveCTags();['d', 'm'].forEach(p => renderTags(p, formState[p].selSubject)); }
+      else if (type === 'cause' && !allCauses.includes(v)) { allCauses.push(v); saveCauses(); renderCauseChips('d'); renderCauseChips('m'); }
+      renderTagSettings(); toast('已添加');
+    }
+    function tsDel(type, v) {
+      if (type === 'subject') { subjects = subjects.filter(s => s !== v); saveSubs(); renderSubjectTags('d'); renderSubjectTags('m'); populateSubjectSelects(); }
+      else if (type === 'knowledge') { customTags = customTags.filter(t => t !== v); saveCTags();['d', 'm'].forEach(p => renderTags(p, formState[p].selSubject)); }
+      else if (type === 'cause') { allCauses = allCauses.filter(c => c !== v); saveCauses(); renderCauseChips('d'); renderCauseChips('m');['d', 'm'].forEach(p => { formState[p].activeCauses.delete(v); delete formState[p].causes[v]; renderCauseChips(p); }); }
+      renderTagSettings(); toast('"' + v + '"已删除');
+    }
+
+    // ══════════════════════════════════════
+    // MODALS / TOAST
+    // ══════════════════════════════════════
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('.modal-overlay').forEach(el => { el.addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); }); });
+    function toast(msg, isErr = false) { const el = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg; document.getElementById('toast-icon').className = isErr ? 'ti ti-alert-circle' : 'ti ti-check'; document.getElementById('toast-icon').style.color = isErr ? 'var(--red-400)' : 'var(--teal-400)'; el.classList.add('show'); clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('show'), 2500); }
+
+    // ══════════════════════════════════════
+    // INIT
+    // ══════════════════════════════════════
+    loadData();
+    renderDSidebar();
+    renderSubjectTags('d'); renderSubjectTags('m');
+    renderTags('d', null); renderTags('m', null);
+    renderCauseChips('d'); renderCauseChips('m');
+    populateSubjectSelects();
+    populateExamSelects('d'); populateExamSelects('m');
+  </script>
+</body>
+
+</html>
